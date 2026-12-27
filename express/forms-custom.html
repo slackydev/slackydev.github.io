@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows and controls of your own · Express</title>
+<meta name="description" content="Write a class that overrides what it needs:">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="forms">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html" aria-current="page">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Windows and controls of your own</h1>
+<h2 id="other-kinds-of-windows">Other kinds of windows<a class="here" href="#other-kinds-of-windows" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="c">// a title bar of your own</i>
+<i class="k">var</i> win := Window(<i class="s">'Main'</i>, <i class="n">500</i>, <i class="n">300</i>)
+win.Framed(TitleBar(<i class="s">'Main'</i>, [Input().Hint(<i class="s">'Search'</i>).Css(<i class="s">'width: 200'</i>)]), Text(<i class="s">'My own frame'</i>))
+
+<i class="c">// one that stays above its owner</i>
+<i class="k">var</i> tools := ToolWindow(<i class="s">'Tools'</i>, <i class="n">160</i>, <i class="n">240</i>, win)
+
+<i class="c">// no frame, on top of everything, and one can see through it</i>
+<i class="k">var</i> box := Overlay(<i class="n">220</i>, <i class="n">60</i>).PlaceAt(<i class="n">100</i>, <i class="n">100</i>)
+box.ClicksPass()                       <i class="c">// the mouse goes through it, too</i>
+box.Content(Text(<i class="s">'Score: 12'</i>).Css(<i class="s">'color: white; back: #000000A0; radius: 8; pad: 10'</i>))</code></pre></figure>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>win.State := EWindowState.FullScreen</code></td>
+<td>also <code>Maximized</code>, <code>Minimized</code>, <code>Normal</code></td>
+</tr>
+<tr>
+<td><code>win.Hide()</code>, <code>win.Show()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>win.MoveTo(x, y)</code>, <code>win.Resize(w, h)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>win.Desk</code></td>
+<td>the screen that it is on, without the bars of the desktop</td>
+</tr>
+<tr>
+<td><code>win.OnTop()</code>, <code>win.FixedSize()</code></td>
+<td>before it is opened</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-control-of-your-own">A control of your own<a class="here" href="#a-control-of-your-own" aria-label="Link to this part">#</a></h2>
+<p>Write a class that overrides what it needs:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'system/ui.xpr'</i> <i class="k">as</i> *
+
+<i class="k">type</i>
+  <i class="t">TDot</i> = <i class="k">class</i>(<i class="t">TWidget</i>)
+    <i class="k">var</i> Level: <i class="t">Double</i>
+<i class="a">
+    @override</i>
+    <i class="k">func</i> Measure(maxWidth: <i class="t">Double</i>): <i class="t">TPoint</i>       <i class="c">// how large it wants to be</i>
+      <i class="k">return</i> [<i class="n">40.0</i>, <i class="n">40.0</i>]
+<i class="a">
+    @override</i>
+    <i class="k">func</i> Paint(c: <i class="t">TCanvas</i>)                       <i class="c">// 0, 0 is its top left corner</i>
+      c.Circle(<i class="n">20</i>, <i class="n">20</i>, <i class="n">8</i> + <i class="n">12</i> * <i class="k">self</i>.Level, <i class="k">self</i>.Color(<i class="s">'accent'</i>))
+<i class="a">
+    @override</i>
+    <i class="k">func</i> Input(e: <i class="t">TInputEvent</i>)                   <i class="c">// e.Pos is seen from its corner</i>
+      <i class="k">if</i> e.Kind = <i class="t">EEvent</i>.MouseDown <i class="k">then</i>
+        <i class="k">self</i>.Animate(<i class="n">200</i>, <i class="k">lambda</i>(part: <i class="t">Double</i>)   <i class="c">// from 0 to 1</i>
+          <i class="k">self</i>.Level := part
+          <i class="k">self</i>.Repaint())
+        e.Handled := <i class="k">True</i>
+
+<i class="k">var</i> big := <i class="k">new</i> <i class="t">TDot</i>()
+big.Level := <i class="n">1</i>
+
+<i class="k">var</i> win := Window(<i class="s">'Dot'</i>, <i class="n">200</i>, <i class="n">90</i>)
+win.Content(Row([<i class="k">new</i> <i class="t">TDot</i>(), big]))
+win.Run()</code></pre></figure>
+<p class="shot"><img loading="lazy" alt="Two dots, a small and a large one" src="img/dot.png" width="200" height="90" /></p>
+<ul>
+<li><strong>In a theme</strong> it is <code>dot</code>, the name of the class. Background, border, padding and shadow come from there.</li>
+<li><strong><code>Repaint</code></strong> when it looks different, and <strong><code>Relayout</code></strong> when it has another size.</li>
+<li><strong><code>Arrange</code></strong> gives the controls inside of it their places, with <code>kid.Place(x, y, w, h)</code>.</li>
+<li><strong><code>self.Every(ms, f)</code></strong> is a timer that ends with the control.</li>
+</ul>
+<p><strong>Screen readers</strong> read the controls of the toolkit by themselves. Yours is read when it has a <code>Role</code> and a <code>Title</code>, or overrides <code>Describe</code>:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code>    @override
+    <i class="k">func</i> Describe(s: <i class="t">TSpoken</i>)
+      s.Role := <i class="s">'button'</i>
+      s.Name := <i class="s">'Dot'</i></code></pre></figure>
+<h2 id="test-without-a-screen">Test without a screen<a class="here" href="#test-without-a-screen" aria-label="Link to this part">#</a></h2>
+<p>A window can be painted into an image, and the mouse, the keyboard and the clock can be made up. This needs no display, so it also works on a server:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'system/ui.xpr'</i> <i class="k">as</i> *
+
+<i class="k">var</i> win := Window(<i class="s">'Test'</i>, <i class="n">300</i>, <i class="n">200</i>)
+<i class="k">var</i> pressed := <i class="n">0</i>
+<i class="k">var</i> button := Button(<i class="s">'Go'</i>).OnClick(<i class="k">lambda</i>()
+  pressed += <i class="n">1</i>)
+<i class="k">var</i> field := Input()
+win.Content(Column([button, field]))
+
+win.Render(<i class="n">1</i>)
+win.Click(button)
+win.Click(field)
+win.TypeText(<i class="s">'abc'</i>)
+win.Key(<i class="s">'Backspace'</i>)
+win.Advance(<i class="n">500</i>)                      <i class="c">// half a second goes by</i>
+<i class="k">print</i> pressed, field.Text
+win.Render(<i class="n">2</i>).Save(<i class="s">'test.png'</i>)        <i class="c">// as on a screen with 200%</i></code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>1 ab</code></pre></figure></div>
+<p>The pictures on these pages were made that way.</p>
+<p>Members: <a href="api-forms-window.html">windows</a>, and <a href="api-forms-widget.html">what every control has</a>.</p>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="forms-drawing.html"><span>Previous</span>Drawing and charts</a><a class="next" href="api-builtin.html"><span>Next</span>Built-in functions</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#other-kinds-of-windows">Other kinds of windows</a></li><li class="l2"><a href="#a-control-of-your-own">A control of your own</a></li><li class="l2"><a href="#test-without-a-screen">Test without a screen</a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files and units · Express</title>
+<meta name="description" content="Any file can be imported. Its names are then behind the alias:">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="language">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html" aria-current="page">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Files and units</h1>
+<h2 id="import-a-file">Import a file<a class="here" href="#import-a-file" aria-label="Link to this part">#</a></h2>
+<p>Any file can be imported. Its names are then behind the alias:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="c">// geometry.xpr</i>
+<i class="k">const</i> UNIT_CIRCLE := <i class="n">1.0</i>
+
+<i class="k">func</i> Area(r: <i class="t">Double</i>): <i class="t">Double</i>
+  <i class="k">return</i> PI * r * r</code></pre></figure>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'geometry.xpr'</i> <i class="k">as</i> G
+<i class="k">print</i> <i class="s">'%.2f'</i>.Format(G::Area(<i class="n">2</i>))</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>12.57</code></pre></figure></div>
+<p><code>as *</code> makes them your own, without an alias:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'geometry.xpr'</i> <i class="k">as</i> *
+<i class="k">print</i> <i class="s">'%.2f'</i>.Format(Area(<i class="n">1</i>))</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>3.14</code></pre></figure></div>
+<p>The path is seen from the file that imports, then from the folders of <code>-u</code>. An imported file sees what it imports itself, and never the names of the one that imports it.</p>
+<p>The files of <code>system/</code> come with Express, and are always found:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'system/collections.xpr'</i> <i class="k">as</i> *
+<i class="k">var</i> seen := <i class="k">new</i> <i class="t">TSet</i>&lt;<i class="t">String</i>&gt;()
+seen.Add(<i class="s">'one'</i>)
+<i class="k">print</i> seen.Contains(<i class="s">'one'</i>), seen.Contains(<i class="s">'two'</i>)</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>True False</code></pre></figure></div>
+<p>Generic classes, such as this one, need <code>as *</code>.</p>
+<h2 id="units">Units<a class="here" href="#units" aria-label="Link to this part">#</a></h2>
+<p>A file that starts with <code>unit</code> can keep things to itself. What is in <code>interface</code> is public, and what is in <code>implementation</code> is not:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">unit</i> Shapes
+
+<i class="k">interface</i>
+<i class="k">func</i> Area(r: <i class="t">Double</i>): <i class="t">Double</i>      <i class="c">// only the header</i>
+
+<i class="k">implementation</i>
+<i class="k">var</i> calls: <i class="t">Int</i>                    <i class="c">// nobody else sees this</i>
+
+<i class="k">func</i> Area(r: <i class="t">Double</i>): <i class="t">Double</i>
+  <i class="k">ref</i> calls
+  calls += <i class="n">1</i>
+  <i class="k">return</i> PI * r * r
+
+initialization
+<i class="k">print</i> <i class="s">'Shapes is ready'</i>
+
+finalization
+<i class="k">print</i> <i class="s">'Shapes was used '</i> + calls.ToStr() + <i class="s">' times'</i></code></pre></figure>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'shapes.xpr'</i> <i class="k">as</i> S
+<i class="k">print</i> <i class="s">'%.2f'</i>.Format(S::Area(<i class="n">2</i>))</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>Shapes is ready
+12.57
+Shapes was used 1 times</code></pre></figure></div>
+<p><code>initialization</code> runs where the unit is first imported. <code>finalization</code> runs when the program ends, also after an error. Each part can be left out. A unit that several files import is compiled and started once.</p>
+<h2 id="uses"><code>uses</code><a class="here" href="#uses" aria-label="Link to this part">#</a></h2>
+<p><code>uses</code> finds units by name, as in Pascal, with the extension <code>.xpr</code>, <code>.pas</code> or <code>.pp</code>. That is how to get at FPC's own units, of which Express has <a href="api-rtl.html">many</a>:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">uses</i> SysUtils, StrUtils
+<i class="k">print</i> Trim(<i class="s">'  spaces  '</i>) + <i class="s">'|'</i>, ReverseString(<i class="s">'abc'</i>)</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>spaces| cba</code></pre></figure></div>
+<p>Names can be written with or without the unit: <code>Trim(s)</code> or <code>SysUtils.Trim(s)</code>. Pascal and Express units can use each other.</p>
+<h2 id="when-a-name-is-taken">When a name is taken<a class="here" href="#when-a-name-is-taken" aria-label="Link to this part">#</a></h2>
+<p>Everything that Express has is also in the namespace <code>system</code>. If your script has something of the same name, that still reaches the original:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> Max(a, b: <i class="t">Int</i>): <i class="t">Int</i>
+  <i class="k">print</i> <i class="s">'my own'</i>
+  <i class="k">return</i> system::Max(a, b)
+
+<i class="k">print</i> Max(<i class="n">3</i>, <i class="n">5</i>)</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>my own
+5</code></pre></figure></div>
+<h2 id="different-code-for-different-systems">Different code for different systems<a class="here" href="#different-code-for-different-systems" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="d">{$ifdef WINDOWS}</i>
+<i class="k">const</i> SLASH := <i class="s">'\'
+{$else}
+const SLASH := '</i>/<i class="s">'
+{$endif}
+print '</i>folder<i class="s">' + SLASH + '</i>file'</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>folder/file</code></pre></figure></div>
+<p>The names are those of FPC: <code>WINDOWS</code>, <code>LINUX</code>, <code>DARWIN</code>, <code>UNIX</code>, <code>CPU64</code> and so on. <code>EXECUTABLE</code> is defined in an <a href="executables.html">executable</a>, and <code>main -d&lt;name&gt;</code> adds one of your own. <code>{$ifndef}</code> is the opposite of <code>{$ifdef}</code>.</p>
+<h2 id="units-without-their-source">Units without their source<a class="here" href="#units-without-their-source" aria-label="Link to this part">#</a></h2>
+<p><code>main --export=&lt;dir&gt; mylib.xpr</code> writes <code>mylib.xpu</code>, one file with the unit and all that it imports. It is imported by its old name, <code>import 'mylib.xpr' as L</code>, or with <code>uses mylib</code>, and taken when the source is not there.</p>
+<ul>
+<li>It works with <strong>the same version of Express, on the same kind of system</strong>. Anything else is an error that says so.</li>
+<li>In a <a href="embedding.html">host</a>, it needs one that adds the same names.</li>
+<li>Generic functions and types are in it in a readable form. The rest is compiled.</li>
+<li>A unit that imports an exported one can't be exported itself.</li>
+</ul>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="errors.html"><span>Previous</span>Errors</a><a class="next" href="threads.html"><span>Next</span>Threads</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#import-a-file">Import a file</a></li><li class="l2"><a href="#units">Units</a></li><li class="l2"><a href="#uses"><code>uses</code></a></li><li class="l2"><a href="#when-a-name-is-taken">When a name is taken</a></li><li class="l2"><a href="#different-code-for-different-systems">Different code for different systems</a></li><li class="l2"><a href="#units-without-their-source">Units without their source</a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

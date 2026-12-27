@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The basics · Express</title>
+<meta name="description" content="If you know Pascal, most of this is familiar. Blocks are made by indentation instead of begin and end , and a line needs no semicolon.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="language">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html" aria-current="page">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>The basics</h1>
+<p>If you know Pascal, most of this is familiar. Blocks are made by indentation instead of <code>begin</code> and <code>end</code>, and a line needs no semicolon.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> Grade(points: <i class="t">Int</i>): <i class="t">String</i>
+  <i class="k">if</i> points &gt;= <i class="n">90</i> <i class="k">then</i>
+    <i class="k">return</i> <i class="s">'excellent'</i>
+  <i class="k">elif</i> points &gt;= <i class="n">50</i> <i class="k">then</i>
+    <i class="k">return</i> <i class="s">'passed'</i>
+  <i class="k">else</i>
+    <i class="k">return</i> <i class="s">'try again'</i>
+
+<i class="k">for</i> <i class="k">var</i> p <i class="k">in</i> [<i class="n">95</i>, <i class="n">60</i>, <i class="n">10</i>] <i class="k">do</i>
+  <i class="k">print</i> p, Grade(p)</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>95 excellent
+60 passed
+10 try again</code></pre></figure></div>
+<h2 id="lines-blocks-and-comments">Lines, blocks and comments<a class="here" href="#lines-blocks-and-comments" aria-label="Link to this part">#</a></h2>
+<ul>
+<li>A block is what is indented further than the line that opens it. Two spaces are usual.</li>
+<li>A block of one statement can stay on the same line: <code>if x &gt; 0 then print x</code>.</li>
+<li><code>;</code> puts several statements on one line. A <code>\</code> at the end of a line continues it on the next. Inside <code>( )</code> and <code>[ ]</code> lines continue by themselves.</li>
+<li><code>pass</code> is a statement that does nothing.</li>
+<li>Names are not case-sensitive: <code>Print</code> and <code>print</code> are the same.</li>
+</ul>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="c">// to the end of the line</i>
+<i class="c">{ over
+  several lines }</i>
+<i class="c">(* the same, and they can be nested *)</i></code></pre></figure>
+<h2 id="variables">Variables<a class="here" href="#variables" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> a: <i class="t">Int</i>               <i class="c">// a type. It starts as 0</i>
+<i class="k">var</i> b := <i class="n">5</i>               <i class="c">// the type comes from the value</i>
+<i class="k">var</i> c, d: <i class="t">Double</i> = <i class="n">1.5</i>   <i class="c">// several</i>
+<i class="k">const</i> LIMIT := <i class="n">100</i>
+
+a := b + LIMIT
+<i class="k">print</i> a, b, c, d</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>105 5 1.5 1.5</code></pre></figure></div>
+<p>Every variable starts as zero, an empty string, an empty array or <code>nil</code>. <code>=</code> compares and <code>:=</code> assigns.</p>
+<p>A variable lives in the block that declares it. A name declared in a loop or an <code>if</code> is not there after it.</p>
+<blockquote>
+<p><code>const</code> says what you intend, but the compiler does not refuse an assignment to one yet.</p>
+</blockquote>
+<h2 id="types">Types<a class="here" href="#types" aria-label="Link to this part">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Int</code></td>
+<td>a whole number, as wide as an address: 64 bits in a 64-bit program</td>
+</tr>
+<tr>
+<td><code>Int8</code>, <code>Int16</code>, <code>Int32</code>, <code>Int64</code></td>
+<td>whole numbers of a fixed size</td>
+</tr>
+<tr>
+<td><code>UInt8</code>, <code>UInt16</code>, <code>UInt32</code>, <code>UInt64</code>, <code>UInt</code></td>
+<td>the same without a sign</td>
+</tr>
+<tr>
+<td><code>Double</code> (also <code>Float</code>), <code>Single</code></td>
+<td>numbers with a fraction, 64 and 32 bits</td>
+</tr>
+<tr>
+<td><code>Bool</code></td>
+<td><code>True</code> or <code>False</code></td>
+</tr>
+<tr>
+<td><code>Char</code></td>
+<td>one byte</td>
+</tr>
+<tr>
+<td><code>String</code></td>
+<td>bytes, normally UTF-8</td>
+</tr>
+<tr>
+<td><code>UnicodeString</code></td>
+<td>UTF-16, for libraries that want it</td>
+</tr>
+<tr>
+<td><code>Pointer</code></td>
+<td>an address</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="types.html">Arrays, records, enums and sets</a> and <a href="classes.html">classes</a> are on pages of their own.</p>
+<p>Whole numbers convert to each other and to <code>Double</code> by themselves. The other way takes a function, <code>Trunc(x)</code> or <code>Round(x)</code>. A type's name converts too: <code>Int32(x)</code>, <code>Double(x)</code>.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">print</i> <i class="n">1000000</i>, <i class="n">1</i> <i class="n">000</i> <i class="n">000</i>   <i class="c">// spaces are allowed in a number</i>
+<i class="k">print</i> <i class="n">$FF</i>, <i class="n">1.5e3</i>, #<i class="n">65</i>      <i class="c">// hexadecimal, with an exponent, a Char by its code</i>
+<i class="k">print</i> Trunc(<i class="n">3.7</i>), Round(<i class="n">3.7</i>), <i class="t">Double</i>(<i class="n">3</i>) / <i class="n">2</i></code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>1000000 1000000
+255 1500 'A'
+3 4 1.5</code></pre></figure></div>
+<h2 id="operators">Operators<a class="here" href="#operators" aria-label="Link to this part">#</a></h2>
+<p>From the weakest to the strongest:</p>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>:=</code> <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code> <code>&amp;=</code> <code>\|=</code> <code>&lt;&lt;=</code> <code>&gt;&gt;=</code></td>
+<td>assign</td>
+</tr>
+<tr>
+<td><code>if(c) a else b</code></td>
+<td>choose a value</td>
+</tr>
+<tr>
+<td><code>or</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>and</code></td>
+<td>both stop as soon as the answer is known</td>
+</tr>
+<tr>
+<td><code>as</code></td>
+<td>an object as another class</td>
+</tr>
+<tr>
+<td><code>=</code> <code>!=</code> <code>is</code> <code>is not</code> <code>in</code> <code>not in</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>&amp;</code> <code>\|</code> <code>xor</code></td>
+<td>on bits</td>
+</tr>
+<tr>
+<td><code>+</code> <code>-</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>*</code> <code>/</code> <code>div</code> <code>%</code> <code>shl</code> <code>shr</code> <code>sar</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>not</code> <code>-x</code> <code>~x</code> <code>@x</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>**</code></td>
+<td>to the power of</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two of them differ from Pascal and are worth remembering:</p>
+<ul>
+<li><strong><code>/</code> between whole numbers gives a whole number</strong>, as in C. Make one side a <code>Double</code> for a fraction.</li>
+<li><strong><code>and</code> and <code>or</code> are weaker than comparisons</strong>, so <code>a &gt; 0 and b &gt; 0</code> needs no parentheses.</li>
+</ul>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">print</i> <i class="n">7</i> / <i class="n">2</i>, <i class="n">7</i> / <i class="n">2.0</i>, <i class="n">7</i> % <i class="n">2</i>, <i class="n">2</i> ** <i class="n">10</i>
+<i class="k">print</i> <i class="k">if</i>(<i class="n">7</i> &gt; <i class="n">2</i>) <i class="s">'more'</i> <i class="k">else</i> <i class="s">'less'</i>
+
+<i class="k">var</i> x := <i class="n">5</i>
+<i class="k">print</i> x &gt; <i class="n">0</i> <i class="k">and</i> x &lt; <i class="n">10</i>, x <i class="k">in</i> [<i class="n">1</i>, <i class="n">5</i>, <i class="n">9</i>]</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>3 3.5 1 1024
+more
+True True</code></pre></figure></div>
+<p>There is no <code>++</code>. Use <code>x += 1</code> or <code>Inc(x)</code>.</p>
+<h2 id="strings">Strings<a class="here" href="#strings" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> s := <i class="s">'Hello'</i>
+<i class="k">print</i> s + <i class="s">' world'</i>, <i class="s">"it's"</i>, s.Len()
+<i class="k">print</i> s[<i class="n">0</i>], s[<i class="n">1</i>..<i class="n">3</i>], s[<i class="n">1</i>..]      <i class="c">// counted from 0, the end is not included</i>
+<i class="k">print</i> Uppercase(s), <i class="n">5</i>.ToStr() + <i class="s">'%'</i>, StrToInt(<i class="s">'42'</i>) + <i class="n">1</i>
+
+<i class="k">if</i> <i class="s">'H'</i> = s[<i class="n">0</i>] <i class="k">then</i> <i class="k">print</i> <i class="s">'a capital H'</i>
+<i class="k">if</i> s[<i class="n">0</i>] <i class="k">in</i> [<i class="s">'A'</i>..<i class="s">'Z'</i>] <i class="k">then</i> <i class="k">print</i> <i class="s">'a capital'</i></code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>Hello world it's 5
+'H' el ello
+HELLO 5% 43
+a capital H
+a capital</code></pre></figure></div>
+<ul>
+<li>Both <code>'</code> and <code>"</code> work, and there are no escapes. A line break is <code>#10</code> or <code>Chr(10)</code>: <code>'one' + #10 + 'two'</code>. A string can also go over several lines.</li>
+<li><strong>Strings count from 0</strong>, not from 1 as in Pascal.</li>
+<li><code>Len()</code> counts bytes. A letter outside of ASCII, such as <code>ø</code>, is more than one.</li>
+<li><code>+</code> joins strings. A number has to become one first, with <code>.ToStr()</code>.</li>
+<li><code>=</code> and <code>!=</code> compare strings. <code>'x'</code> is a <code>String</code>, also when it is one letter, and <code>s[0]</code> is a <code>Char</code>. Write the string first when you compare the two, as above, or use <code>in</code>.</li>
+<li>For <code>'a' &lt; 'b'</code> and <code>s[0] = 'x'</code>, put <code>uses SysUtils</code> at the top of the script. The <a href="api-rtl.html">unit</a> brings the operators for them.</li>
+</ul>
+<p><strong>Values in a string.</strong> <code>$name</code> and <code>${expression}</code> are replaced by their <code>ToStr()</code>, and <code>$$</code> is a dollar sign:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> count := <i class="n">3</i>
+<i class="k">print</i> <i class="s">'There are $count, and twice that is ${count * 2}'</i>
+
+<i class="k">var</i> who := <i class="s">'Ada'</i>
+<i class="k">print</i> <i class="s">'A string gets quotes: $who'</i></code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>There are 3, and twice that is 6
+A string gets quotes: 'Ada'</code></pre></figure></div>
+<p>For numbers that is what you want. To put a string into another one, use <code>+</code>, as <code>ToStr()</code> puts quotes around it.</p>
+<p><strong>Strings are shared.</strong> <code>b := a</code> does not copy, and writing to a character changes both. <code>Copy()</code> makes one of its own:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> a := <i class="s">'cat'</i>
+<i class="k">var</i> b := a
+<i class="k">var</i> c := a.Copy()
+b[<i class="n">0</i>] := <i class="s">'h'</i>
+<i class="k">print</i> a, b, c</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>cat hat cat</code></pre></figure></div>
+<p>More is in <a href="api-builtin.html#strings-and-conversion">built-in functions</a>, and all of FPC's <code>SysUtils</code> and <code>StrUtils</code> is <a href="api-rtl.html">there as well</a>.</p>
+<h2 id="printing">Printing<a class="here" href="#printing" aria-label="Link to this part">#</a></h2>
+<p><code>print</code> writes its values with a space between them and ends the line. It takes everything: arrays, records and objects too.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">print</i> <i class="s">'numbers:'</i>, [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>], <i class="n">2.5</i>
+<i class="k">print</i> <i class="s">'%.2f'</i>.Format(<i class="n">3.14159</i>), <i class="s">'%5d|'</i>.Format(<i class="n">42</i>)</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>numbers: [1, 2, 3] 2.5
+3.14    42|</code></pre></figure></div>
+<h2 id="conditions">Conditions<a class="here" href="#conditions" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> n := <i class="n">7</i>
+<i class="k">if</i> n &lt; <i class="n">5</i> <i class="k">then</i>
+  <i class="k">print</i> <i class="s">'small'</i>
+<i class="k">elif</i> n &lt; <i class="n">10</i> <i class="k">then</i>
+  <i class="k">print</i> <i class="s">'medium'</i>
+<i class="k">else</i>
+  <i class="k">print</i> <i class="s">'large'</i>
+
+<i class="k">switch</i> n <i class="k">of</i>
+  <i class="k">case</i> <i class="n">1</i>, <i class="n">2</i>: <i class="k">print</i> <i class="s">'one or two'</i>
+  <i class="k">case</i> <i class="n">5</i>..<i class="n">9</i>:
+    <i class="k">print</i> <i class="s">'five to nine'</i>
+<i class="k">else</i>
+  <i class="k">print</i> <i class="s">'something else'</i></code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>medium
+five to nine</code></pre></figure></div>
+<p><code>switch</code> works for numbers, characters, enums and strings. Only the matching case runs, so there is no <code>break</code> in it.</p>
+<h2 id="loops">Loops<a class="here" href="#loops" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">for</i> (<i class="k">var</i> i := <i class="n">0</i>; i &lt; <i class="n">3</i>; i += <i class="n">1</i>) <i class="k">do</i>       <i class="c">// start; as long as; after each round</i>
+  <i class="k">print</i> i
+
+<i class="k">for</i> <i class="k">var</i> name <i class="k">in</i> [<i class="s">'Ada'</i>, <i class="s">'Niklaus'</i>] <i class="k">do</i>    <i class="c">// each item</i>
+  <i class="k">print</i> name
+
+<i class="k">var</i> numbers := [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]
+<i class="k">for</i> <i class="k">ref</i> x <i class="k">in</i> numbers <i class="k">do</i>                  <i class="c">// each item itself, so it can be changed</i>
+  x *= <i class="n">10</i>
+<i class="k">print</i> numbers
+
+<i class="k">var</i> n := <i class="n">100</i>
+<i class="k">while</i> n &gt; <i class="n">10</i> <i class="k">do</i> n /= <i class="n">2</i>
+<i class="k">print</i> n
+
+<i class="k">repeat</i>
+  n += <i class="n">1</i>
+<i class="k">until</i> n = <i class="n">10</i>
+<i class="k">print</i> n</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>0
+1
+2
+Ada
+Niklaus
+[10, 20, 30]
+6
+10</code></pre></figure></div>
+<p><code>break</code> leaves a loop, and <code>continue</code> goes on with the next round.</p>
+<p>There is no <code>for i := 1 to 10</code>. For a list of numbers there is <code>[1..10]</code>:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">for</i> <i class="k">var</i> i <i class="k">in</i> [<i class="n">1</i>..<i class="n">3</i>] <i class="k">do</i> <i class="k">print</i> i</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>1
+2
+3</code></pre></figure></div>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="questions.html"><span>Previous</span>Common questions</a><a class="next" href="types.html"><span>Next</span>Arrays, records and sets</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#lines-blocks-and-comments">Lines, blocks and comments</a></li><li class="l2"><a href="#variables">Variables</a></li><li class="l2"><a href="#types">Types</a></li><li class="l2"><a href="#operators">Operators</a></li><li class="l2"><a href="#strings">Strings</a></li><li class="l2"><a href="#printing">Printing</a></li><li class="l2"><a href="#conditions">Conditions</a></li><li class="l2"><a href="#loops">Loops</a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

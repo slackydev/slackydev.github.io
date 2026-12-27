@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make an executable · Express</title>
+<meta name="description" content="main --build turns a script into a program that runs by itself. It is native code all through. There is no interpreter in it, it needs no other file, and a small one is about half ">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="start">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html" aria-current="page">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Make an executable</h1>
+<p><code>main --build</code> turns a script into a program that runs by itself. It is native code all through. There is no interpreter in it, it needs no other file, and a small one is about half a megabyte.</p>
+<p>It works on 64-bit Windows and on x86-64 Linux, and makes a program for the system it runs on. To get both, build on both.</p>
+<h2 id="once-compile-the-runtime">Once: compile the runtime<a class="here" href="#once-compile-the-runtime" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Shell"><pre tabindex="0"><code>lazbuild compiler/backends/native_x64/xprstub.lpi</code></pre></figure>
+<p>Every executable starts with a copy of this runtime. <strong>Compile it again whenever you update Express</strong>, together with <code>main</code>, so that the two fit together.</p>
+<h2 id="then-build">Then: build<a class="here" href="#then-build" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Shell"><pre tabindex="0"><code>./main64 --build=hello hello.xpr
+./hello</code></pre></figure>
+<p>On Windows, give the file its extension: <code>--build=hello.exe</code>.</p>
+<p>If you pass the finished program to somebody, they need only that file. A program with windows needs X11, cairo and Pango on Linux, which every desktop has. Libraries that your script loads itself have to be there as well.</p>
+<h2 id="console-and-icon-on-windows">Console and icon on Windows<a class="here" href="#console-and-icon-on-windows" aria-label="Link to this part">#</a></h2>
+<p>A program that uses <code>system/ui.xpr</code> opens no console on Windows. All others do. A line at the top of the script changes that:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="d">{$apptype gui}</i>         <i class="c">// no console</i>
+<i class="d">{$apptype console}</i>     <i class="c">// a console, for a program with windows too</i>
+<i class="d">{$appicon tool.ico}</i>    <i class="c">// the picture of the program, and of its windows</i></code></pre></figure>
+<ul>
+<li><strong>What a program without a console prints</strong> goes to the terminal or the pipe that it was started from. Without one, it goes nowhere.</li>
+<li><strong>An error that nobody handles</strong> is shown in a message box there.</li>
+<li><strong>The path of the icon</strong> is seen from the folder of the script. <code>main --icon=tool.ico --build=tool.exe tool.xpr</code> gives one from the command line instead.</li>
+</ul>
+<p>Linux ignores these lines.</p>
+<h2 id="what-works-in-one">What works in one<a class="here" href="#what-works-in-one" aria-label="Link to this part">#</a></h2>
+<p>Threads, libraries, callbacks and windows all work as they do when the script is run. These do not:</p>
+<ul>
+<li><strong>Functions and types of a host.</strong> What an <a href="embedding.html">embedding program</a> adds to its scripts is not in an executable.</li>
+<li><strong>Compiling Express itself.</strong> An editor that is an executable, for example, has to start <code>main</code> to run a script.</li>
+</ul>
+<p><code>{$ifdef EXECUTABLE}</code> tells the two apart:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="d">{$ifdef EXECUTABLE}</i>
+<i class="k">print</i> <i class="s">'I am a program of my own'</i>
+<i class="d">{$else}</i>
+<i class="k">print</i> <i class="s">'I am run by main'</i>
+<i class="d">{$endif}</i></code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>I am run by main</code></pre></figure></div>
+<p>A larger one to try is the editor for scripts:</p>
+<figure class="code" data-lang="Shell"><pre tabindex="0"><code>./main64 --build=simba examples/simba.xpr</code></pre></figure>
+<p>Leave the result beside <code>main</code>, because it runs scripts with that.</p>
+<h2 id="problems">Problems<a class="here" href="#problems" aria-label="Link to this part">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>The runtime of executables, xprstub-…, is not there</code></td>
+<td>compile <code>xprstub.lpi</code> as above</td>
+</tr>
+<tr>
+<td><code>… is not an .ico file</code></td>
+<td>a renamed png is not enough. Save the picture as an icon</td>
+</tr>
+<tr>
+<td><code>Cannot replace …</code></td>
+<td>the program is still running. Close it, and build again</td>
+</tr>
+<tr>
+<td><code>this needs the 64-bit x86 version</code></td>
+<td>executables can't be made by a 32-bit or ARM build of Express</td>
+</tr>
+</tbody>
+</table></div>
+<p>The runtime is looked for beside <code>main</code> first, and then in <code>compiler/backends/native_x64/bin</code>.</p>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="getting-started.html"><span>Previous</span>Build and run</a><a class="next" href="embedding.html"><span>Next</span>Embed Express</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#once-compile-the-runtime">Once: compile the runtime</a></li><li class="l2"><a href="#then-build">Then: build</a></li><li class="l2"><a href="#console-and-icon-on-windows">Console and icon on Windows</a></li><li class="l2"><a href="#what-works-in-one">What works in one</a></li><li class="l2"><a href="#problems">Problems</a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

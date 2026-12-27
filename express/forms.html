@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first window · Express</title>
+<meta name="description" content="system/ui.xpr makes windows with controls on Windows, Linux and macOS. It is part of Express, is written in Express, and needs nothing to be installed on Windows. On Linux it uses ">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="forms">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html" aria-current="page">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Your first window</h1>
+<p><code>system/ui.xpr</code> makes windows with controls on Windows, Linux and macOS. It is part of Express, is written in Express, and needs nothing to be installed on Windows. On Linux it uses X11, cairo and Pango, which a desktop has.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'system/ui.xpr'</i> <i class="k">as</i> *
+
+<i class="k">var</i> win := Window(<i class="s">'Hello'</i>, <i class="n">420</i>, <i class="n">210</i>)
+<i class="k">var</i> name := Input().Hint(<i class="s">'Your name'</i>)
+<i class="k">var</i> answer := Text(<i class="s">''</i>)
+
+win.Content(Column([
+  Text(<i class="s">'Who are you?'</i>).Style(<i class="s">'title'</i>),
+  name,
+  Row([Spacer(), Button(<i class="s">'Say hello'</i>).Style(<i class="s">'primary'</i>).OnClick(<i class="k">lambda</i>()
+    answer.Text := <i class="s">'Hello '</i> + name.Text)]),
+  answer
+]))
+win.Run()</code></pre></figure>
+<p class="shot"><img loading="lazy" alt="The window of the example" src="img/hello.png" width="420" height="210" /></p>
+<p>Three things to see here:</p>
+<ul>
+<li><strong>Controls are functions.</strong> <code>Button('Save')</code> gives you a button. You don't place it at a position: <code>Row</code> and <code>Column</code> do that.</li>
+<li><strong>Settings are chained.</strong> <code>.Style(..)</code>, <code>.Hint(..)</code> and <code>.OnClick(..)</code> each return the control, so they can follow each other.</li>
+<li><strong>What happens is a lambda</strong>, or a method of your own with <code>addr(self.Save)</code>.</li>
+</ul>
+<p>The larger examples that come with Express are good to read from, in this order: <code>examples/settings.xpr</code>, <code>window.xpr</code> (drawing by hand), <code>chat.xpr</code>, <code>paint.xpr</code>, and <code>simba.xpr</code>, which is an editor for scripts.</p>
+<p class="shot"><img loading="lazy" alt="The editor of examples/simba.xpr" src="img/simba.png" width="1100" height="740" /></p>
+<h2 id="open-and-close">Open and close<a class="here" href="#open-and-close" aria-label="Link to this part">#</a></h2>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>win.Run()</code></td>
+<td>opens it, and waits until it is closed</td>
+</tr>
+<tr>
+<td><code>win.Start()</code></td>
+<td>opens it, and the script goes on beside it</td>
+</tr>
+<tr>
+<td><code>win.Wait()</code></td>
+<td>waits until it is closed, after <code>Start</code></td>
+</tr>
+<tr>
+<td><code>win.Close()</code></td>
+<td>closes it</td>
+</tr>
+<tr>
+<td><code>win.AskToClose()</code></td>
+<td>the same as the X of the window: <code>OnClose</code> can refuse</td>
+</tr>
+<tr>
+<td><code>win.OnClose(f)</code></td>
+<td><code>f</code> returns <code>False</code> to keep it open</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-script-goes-on">The script goes on<a class="here" href="#the-script-goes-on" aria-label="Link to this part">#</a></h2>
+<p>The windows have a thread of their own. Your script can calculate in its main body, and the window still moves and answers:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'system/ui.xpr'</i> <i class="k">as</i> *
+
+<i class="k">var</i> win := Window(<i class="s">'Counting'</i>, <i class="n">320</i>, <i class="n">120</i>)
+<i class="k">var</i> text := Text(<i class="s">'0'</i>)
+win.Content(Column([text]))
+win.Start()
+
+<i class="k">for</i> (<i class="k">var</i> i := <i class="n">0</i>; (i &lt; <i class="n">50</i>) <i class="k">and</i> win.IsOpen; i += <i class="n">1</i>) <i class="k">do</i>
+  text.Text := i.ToStr()      <i class="c">// from the main body, without a lock</i>
+  Sleep(<i class="n">20</i>)
+win.Close()</code></pre></figure>
+<p>There are three rules:</p>
+<ol>
+<li><strong>What you give to <code>OnClick</code>, <code>Every</code> and so on runs in the thread of the windows.</strong> They wait as long as it runs. Long work belongs in the main body, or in a <a href="forms-work.html">job</a>.</li>
+<li><strong>Properties can be set from any thread</strong>, as <code>text.Text</code> above.</li>
+<li><strong>Adding and removing controls</strong> goes into <code>win.Sync(..)</code> when it is done from another thread. Without it, you get an error that says so.</li>
+</ol>
+<h2 id="timers">Timers<a class="here" href="#timers" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> clock := win.Every(<i class="n">1000</i>, <i class="k">lambda</i>()
+  text.Text := FormatDateTime(<i class="s">'hh:nn:ss'</i>, Now()))
+
+win.After(<i class="n">5000</i>, <i class="k">lambda</i>()
+  clock.Stop())</code></pre></figure>
+<p>They end with the window.</p>
+<h2 id="good-to-know">Good to know<a class="here" href="#good-to-know" aria-label="Link to this part">#</a></h2>
+<ul>
+<li><strong>Starting takes a moment</strong>, because the toolkit is compiled together with your script. <code>main --unit-cache=&lt;folder&gt;</code> keeps it compiled, which about halves the time. An <a href="executables.html">executable</a> starts at once.</li>
+<li><strong>You can import less.</strong> <code>system/ui/controls.xpr</code> has the basic controls, and is compiled faster than all of <code>system/ui.xpr</code>. The <a href="api-forms.html">reference</a> says which file has what.</li>
+<li><strong>An error in a handler</strong> ends the script with its message. <code>OnUnhandled(f)</code> gets it instead.</li>
+<li><strong>Linux</strong> uses X11. On a Wayland desktop it runs through XWayland.</li>
+<li><strong>macOS</strong> is written, and has not run on a Mac yet.</li>
+<li><strong>Not there yet:</strong> a caret that follows right-to-left text, input methods that show their text in the line, the pressure of a pen on Linux, and printing.</li>
+</ul>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="pascal.html"><span>Previous</span>Pascal and Lape</a><a class="next" href="forms-layout.html"><span>Next</span>Layout and style</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#open-and-close">Open and close</a></li><li class="l2"><a href="#the-script-goes-on">The script goes on</a></li><li class="l2"><a href="#timers">Timers</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

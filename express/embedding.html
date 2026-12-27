@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embed Express · Express</title>
+<meta name="description" content="A program written in Free Pascal or Lazarus runs scripts with one class, TExpress , from the unit xpr.Express .">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="start">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html" aria-current="page">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Embed Express</h1>
+<p>A program written in Free Pascal or Lazarus runs scripts with one class, <code>TExpress</code>, from the unit <code>xpr.Express</code>.</p>
+<h2 id="add-it-to-your-project">Add it to your project<a class="here" href="#add-it-to-your-project" aria-label="Link to this part">#</a></h2>
+<ol>
+<li>In <em>Project &gt; Project Inspector</em>, add the package <strong>LazUtils</strong>. Every Lazarus has it.</li>
+<li>In <em>Project &gt; Project Options &gt; Paths</em>, with <code>Express</code> standing for the folder that you cloned:</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Folders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Other unit files</td>
+<td><code>Express/compiler</code>, and in it <code>backends/vm</code>, <code>backends/x64</code>, <code>imports</code>, <code>ffi</code>, <code>extra</code></td>
+</tr>
+<tr>
+<td>Include files</td>
+<td><code>Express/compiler</code>, and in it <code>backends/vm</code>, <code>backends/vm/includes</code>, <code>imports</code></td>
+</tr>
+<tr>
+<td>Libraries, on Windows</td>
+<td><code>Express/compiler/ffi/bin/win64</code>, or <code>win32</code></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="3">
+<li>Ship the folder <code>Express/system</code> with your program. It is the part of the language that is written in Express.</li>
+<li>On Unix, name <code>cthreads</code> first in the <code>uses</code> of your program, or threads of scripts will not work.</li>
+</ol>
+<h2 id="run-a-script">Run a script<a class="here" href="#run-a-script" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Pascal"><pre tabindex="0"><code><i class="k">program</i> demo;
+<i class="d">{$mode objfpc}</i><i class="d">{$H+}</i>
+
+<i class="k">uses</i>
+  <i class="d">{$ifdef UNIX}</i>cthreads,<i class="d">{$endif}</i>
+  SysUtils, xpr.Types, xpr.Express;
+
+<i class="k">var</i>
+  Script: <i class="t">TExpress</i>;
+<i class="k">begin</i>
+  Script := <i class="t">TExpress</i>.Create;
+  <i class="k">try</i>
+    <i class="c">// the folder that has `system` in it</i>
+    Script.Context.LibrarySearchPaths.Add(ExtractFilePath(ParamStr(<i class="n">0</i>)));
+    Script.RunCode(<i class="s">'print ''Hello from a script'''</i>);
+  <i class="k">finally</i>
+    Script.Free;
+  <i class="k">end</i>;
+<i class="k">end</i>.</code></pre></figure>
+<p><code>RunCode</code> and <code>RunFile</code> compile and run at once. Take the steps apart when you run something more than once, or want to know which part failed:</p>
+<figure class="code" data-lang="Pascal"><pre tabindex="0"><code>Script.CompileFile(<i class="s">'script.xpr'</i>);   <i class="c">// or Script.Compile(Source)</i>
+Script.Run();
+Script.Run();</code></pre></figure>
+<p>Pascal source runs too. Files named <code>.pas</code> are taken as Pascal, and for text there is a parameter: <code>Script.RunCode(Source, 'main.pas', xlPascal)</code>.</p>
+<h2 id="share-variables">Share variables<a class="here" href="#share-variables" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Pascal"><pre tabindex="0"><code><i class="k">var</i>
+  Lives: <i class="t">Int32</i> = <i class="n">3</i>;
+...
+Script.Bind
+  .AddVar(<i class="s">'Lives'</i>, @Lives, Script.GetType(xtInt32))   <i class="c">// the variable itself</i>
+  .AddVar(<i class="s">'Player'</i>, <i class="s">'Ada'</i>);                           <i class="c">// a copy of a value</i>
+
+Script.RunCode(<i class="s">'Lives -= 1'</i>);
+WriteLn(Lives);                                       <i class="c">// 2</i></code></pre></figure>
+<p>The first form shares memory: whatever the script writes is in your variable at once. <strong>The type has to be the one your variable has.</strong> <code>Int32</code> in Pascal is <code>xtInt32</code>, and <code>string</code> is <code>xtAnsiString</code>.</p>
+<p>Once the script has run, <code>GetVar</code> reads any of its global variables, as a Variant:</p>
+<figure class="code" data-lang="Pascal"><pre tabindex="0"><code>Script.RunCode(<i class="s">'var answer := 42'</i>);
+WriteLn(<i class="t">Integer</i>(Script.GetVar(<i class="s">'answer'</i>)));</code></pre></figure>
+<p>This works for numbers, characters, strings and <code>Bool</code>. For an array, a record or an object you get only its address, and it belongs to the script: it is gone once the script is freed or compiled anew.</p>
+<h2 id="give-scripts-a-function">Give scripts a function<a class="here" href="#give-scripts-a-function" aria-label="Link to this part">#</a></h2>
+<p>A native function gets the addresses of its arguments, and the address for its result:</p>
+<figure class="code" data-lang="Pascal"><pre tabindex="0"><code><i class="k">procedure</i> _Add(<i class="k">const</i> Params: <i class="t">PParamArray</i>; <i class="k">const</i> <i class="k">Result</i>: <i class="t">Pointer</i>); <i class="k">cdecl</i>;
+<i class="k">begin</i>
+  <i class="t">PInt64</i>(<i class="k">Result</i>)^ := <i class="t">PInt64</i>(Params^[<i class="n">0</i>])^ + <i class="t">PInt64</i>(Params^[<i class="n">1</i>])^;
+<i class="k">end</i>;
+
+...
+Script.Bind.AddFunction(<i class="s">'Add'</i>, @_Add,
+  [Script.GetType(xtInt64), Script.GetType(xtInt64)],   <i class="c">// parameters</i>
+   Script.GetType(xtInt64));                            <i class="c">// result, nil for none</i>
+
+Script.RunCode(<i class="s">'print Add(2, 3)'</i>);</code></pre></figure>
+<p><code>Int</code> in a script is 64 bits wide in a 64-bit program, and 32 bits in a 32-bit one. <code>xtInt</code> is the type that follows it.</p>
+<p>Parameters are passed as copies. For one that the native may change, give a last argument to <code>AddFunction</code> with <code>pbRef</code> in its place: <code>[pbRef, pbCopy]</code>.</p>
+<h2 id="call-a-function-of-the-script">Call a function of the script<a class="here" href="#call-a-function-of-the-script" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Pascal"><pre tabindex="0"><code><i class="k">var</i>
+  X: <i class="t">Int64</i> = <i class="n">6</i>;
+  Y: <i class="t">Int64</i> = <i class="n">7</i>;
+  Answer: <i class="t">Int64</i> = <i class="n">0</i>;
+...
+Script.RunCode(<i class="s">'func Mul(x, y: Int): Int =&gt; x * y'</i>);
+<i class="k">if</i> Script.Call(<i class="s">'Mul'</i>, [@Answer, @X, @Y]) <i class="k">then</i>
+  WriteLn(Answer);                                      <i class="c">// 42</i></code></pre></figure>
+<p>The address of the result comes first, then those of the arguments. A function without a result starts with the arguments. <code>Call</code> needs a script that has run. If you only want to call its functions, <code>SetupVM</code> after <code>Compile</code> is enough.</p>
+<p>From another thread, or while the script itself is running, use a <code>TExpressRunner</code>, which has a stack of its own.</p>
+<h2 id="output-and-errors">Output and errors<a class="here" href="#output-and-errors" aria-label="Link to this part">#</a></h2>
+<p>Without these, both go to the console. In a program with windows there is none, so set them:</p>
+<figure class="code" data-lang="Pascal"><pre tabindex="0"><code>Script.OnOutput       := @Form1.ScriptOutput;
+Script.OnRuntimeError := @Form1.ScriptError;
+...
+<i class="k">procedure</i> <i class="t">TForm1</i>.ScriptOutput(<i class="k">const</i> Text: string; NewLine: <i class="t">Boolean</i>);
+<i class="k">procedure</i> <i class="t">TForm1</i>.ScriptError(<i class="k">const</i> Msg: string; <i class="k">const</i> DocPos: <i class="t">TDocPos</i>; <i class="k">const</i> Trace: string);</code></pre></figure>
+<p>A mistake in the source is another matter. <code>Compile</code> raises it, as an <code>ExpressError</code> from the unit <code>xpr.Errors</code>. Its message has the line and a mark under the place:</p>
+<figure class="code" data-lang="Pascal"><pre tabindex="0"><code><i class="k">try</i>
+  Script.Compile(Source);
+<i class="k">except</i>
+  on E: ExpressError <i class="k">do</i>
+    Memo1.Text := E.Message;
+<i class="k">end</i>;</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code>__main__:1:7: error: Identifier `foo` is not defined
+  1 | print foo
+    |       ^~~</code></pre></figure>
+<p><code>E.DocPos</code> has the line and column as numbers. An error while the script <em>runs</em> does not raise in your program: <code>OnRuntimeError</code> gets it, and <code>Run</code> returns.</p>
+<h2 id="stop-pause-resume">Stop, pause, resume<a class="here" href="#stop-pause-resume" aria-label="Link to this part">#</a></h2>
+<p>Run the script in a thread of its own, and call these from yours:</p>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>Script.Stop()</code></td>
+<td>ends it. <code>Run</code> returns, and no error is reported. <code>finally</code> blocks do not run</td>
+</tr>
+<tr>
+<td><code>Script.Pause()</code></td>
+<td>holds it, until <code>Script.Resume()</code>. <code>Script.Call</code> works meanwhile</td>
+</tr>
+<tr>
+<td><code>Script.IsPaused()</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>A script notices at the next round of a loop. It does not notice inside a native function that takes long, or in a loop under <code>{$jit max}</code> that calls nothing. <code>Stop</code> also ends a <code>Sleep</code> and the <code>Wait</code> of a <a href="threads.html#wait-for-another-thread"><code>TSignal</code></a>.</p>
+<h2 id="start-faster">Start faster<a class="here" href="#start-faster" aria-label="Link to this part">#</a></h2>
+<p>Set <code>Script.UnitCacheDir</code> to a folder, and imported units are kept there compiled. They are compiled again when their source changes. This is worth most for scripts with windows, because the toolkit is written in Express. You can delete the folder at any time.</p>
+<h2 id="windows-of-scripts-on-macos">Windows of scripts on macOS<a class="here" href="#windows-of-scripts-on-macos" aria-label="Link to this part">#</a></h2>
+<p>macOS allows windows only on the main thread. A program without a message loop of its own starts its script with <code>RunBesideMainThread</code>, from <code>xpr.MainThread</code>. One that has a loop sets <code>OnMainThread</code>, a procedure that runs a job on the main thread.</p>
+<h2 id="programs-written-for-lape">Programs written for Lape<a class="here" href="#programs-written-for-lape" aria-label="Link to this part">#</a></h2>
+<p><code>xpr.Lape</code> has <code>TExpressCompiler</code>, with the calls that a host such as <a href="https://github.com/Villavu/Simba">Simba</a> makes to <a href="https://github.com/nielsAD/lape">Lape</a>. Your natives stay as they are:</p>
+<figure class="code" data-lang="Pascal"><pre tabindex="0"><code><i class="k">uses</i> xpr.Lape;
+
+<i class="k">procedure</i> _Add(<i class="k">const</i> Params: <i class="t">PParamArray</i>; <i class="k">const</i> <i class="k">Result</i>: <i class="t">Pointer</i>); <i class="k">cdecl</i>;
+<i class="k">begin</i>
+  <i class="t">PInt32</i>(<i class="k">Result</i>)^ := <i class="t">PInt32</i>(Params^[<i class="n">0</i>])^ + <i class="t">PInt32</i>(Params^[<i class="n">1</i>])^;
+<i class="k">end</i>;
+
+...
+Compiler := <i class="t">TExpressCompiler</i>.Create(<i class="s">'begin WriteLn(Add(2, 3)); end.'</i>);
+Compiler.addGlobalFunc(<i class="s">'function Add(a, b: Int32): Int32'</i>, @_Add);
+Compiler.OnWrite := @Form1.ScriptOutput;
+<i class="k">if</i> Compiler.Compile() <i class="k">then</i>
+  Compiler.Run();</code></pre></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>In Lape</th>
+<th>Here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TLapeCompiler</code></td>
+<td><code>TExpressCompiler</code></td>
+</tr>
+<tr>
+<td><code>lpException</code></td>
+<td><code>xpException</code></td>
+</tr>
+<tr>
+<td><code>ltInt32</code>, <code>ltString</code> ..</td>
+<td><code>xtInt32</code>, <code>xtAnsiString</code> ..</td>
+</tr>
+<tr>
+<td><code>TLapeCodeRunner</code></td>
+<td><code>TExpressCodeRunner</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Scripts run in <a href="pascal.html#lape"><code>{$mode lape}</code></a>, where strings count from 1. An <code>object</code> type of the host becomes a class, made with <code>new TImage(..)</code> or <code>TImage.Create(..)</code>. For a complete small host, read <code>tests/runtests/testlape.pas</code> in the Express repository.</p>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="executables.html"><span>Previous</span>Make an executable</a><a class="next" href="questions.html"><span>Next</span>Common questions</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#add-it-to-your-project">Add it to your project</a></li><li class="l2"><a href="#run-a-script">Run a script</a></li><li class="l2"><a href="#share-variables">Share variables</a></li><li class="l2"><a href="#give-scripts-a-function">Give scripts a function</a></li><li class="l2"><a href="#call-a-function-of-the-script">Call a function of the script</a></li><li class="l2"><a href="#output-and-errors">Output and errors</a></li><li class="l2"><a href="#stop-pause-resume">Stop, pause, resume</a></li><li class="l2"><a href="#start-faster">Start faster</a></li><li class="l2"><a href="#windows-of-scripts-on-macos">Windows of scripts on macOS</a></li><li class="l2"><a href="#programs-written-for-lape">Programs written for Lape</a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

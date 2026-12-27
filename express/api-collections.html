@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lists, dictionaries and sets · Express</title>
+<meta name="description" content="TList , TDictionary and TSet are classes, so a variable refers to one and does not copy it.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="api">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html" aria-current="page">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Lists, dictionaries and sets</h1>
+<p><code>TList</code>, <code>TDictionary</code> and <code>TSet</code> are classes, so a variable refers to one and does not copy it.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'system/collections.xpr'</i> <i class="k">as</i> *
+
+<i class="k">var</i> ages := <i class="k">new</i> <i class="t">TDictionary</i>&lt;<i class="t">String</i>, <i class="t">Int</i>&gt;()
+ages.Add(<i class="s">'Ada'</i>, <i class="n">36</i>)
+ages[<i class="s">'Niklaus'</i>] := <i class="n">90</i>
+<i class="k">print</i> ages[<i class="s">'Ada'</i>], ages.Len(), ages.ContainsKey(<i class="s">'Bob'</i>)
+
+<i class="k">var</i> found: <i class="t">Int</i>
+<i class="k">if</i> <i class="k">not</i> ages.TryGetValue(<i class="s">'Bob'</i>, found) <i class="k">then</i> <i class="k">print</i> <i class="s">'no Bob'</i>
+<i class="k">for</i> <i class="k">var</i> name <i class="k">in</i> ages.Keys <i class="k">do</i> <i class="k">print</i> name, ages[name]
+
+<i class="k">var</i> list := <i class="k">new</i> <i class="t">TList</i>&lt;<i class="t">Int</i>&gt;()
+list.Add(<i class="n">4</i>)
+list[<i class="n">0</i>] := <i class="n">5</i>
+<i class="k">print</i> list[<i class="n">0</i>], list.GetCount()
+
+<i class="k">var</i> seen := <i class="k">new</i> <i class="t">TSet</i>&lt;<i class="t">Int</i>&gt;()
+seen.Add(<i class="n">1</i>)
+seen.Add(<i class="n">1</i>)
+<i class="k">print</i> seen.Len(), seen.Contains(<i class="n">1</i>)</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>36 2 False
+no Bob
+Ada 36
+Niklaus 90
+5 1
+1 True</code></pre></figure></div>
+<p>An array does most of what a list does, and needs no import. <code>TList</code> is quicker when you add many items, because it gets more room than it needs.</p>
+<p><code>system/ui.xpr</code> has a <code>TList</code> too, which is <a href="forms-lists.html">a control</a>. If you want both, give one of the imports <a href="units.html#when-a-name-is-taken">a name of its own</a>.</p>
+<section class="type"><h3 id="tlist"><code>TList&lt;T&gt;</code></h3><dl class="api"><dt id="tlist-create"><div><code><i class="k">constructor</i> Create()</code></div></dt><dd><p>Constructor</p></dd><dt id="tlist-getcount"><div><code><i class="k">func</i> GetCount(): <i class="t">Int32</i></code></div></dt><dd></dd><dt id="tlist-getcapacity"><div><code><i class="k">func</i> GetCapacity(): <i class="t">Int32</i></code></div></dt><dd></dd><dt id="tlist-setcapacity"><div><code><i class="k">func</i> SetCapacity(newCapacity: <i class="t">Int32</i>)</code></div></dt><dd></dd><dt id="tlist-add"><div><code><i class="k">func</i> Add(item: T): <i class="t">Int32</i></code></div></dt><dd></dd><dt id="tlist-insert"><div><code><i class="k">func</i> Insert(index: <i class="t">Int32</i>; item: T)</code></div></dt><dd></dd><dt id="tlist-delete"><div><code><i class="k">func</i> Delete(index: <i class="t">Int32</i>)</code></div></dt><dd></dd><dt id="tlist-remove"><div><code><i class="k">func</i> Remove(item: T): <i class="t">Bool</i></code></div></dt><dd></dd><dt id="tlist-indexof"><div><code><i class="k">func</i> IndexOf(item: T): <i class="t">Int32</i></code></div></dt><dd></dd><dt id="tlist-clear"><div><code><i class="k">func</i> Clear()</code></div></dt><dd></dd><dt id="tlist-getitem"><div><code><i class="k">func</i> GetItem(index: <i class="t">Int32</i>): T</code></div></dt><dd></dd><dt id="tlist-setitem"><div><code><i class="k">func</i> SetItem(index: <i class="t">Int32</i>; item: T)</code></div></dt><dd></dd><dt id="tlist-tostr"><div><code><i class="k">func</i> ToStr(): string</code></div></dt><dd></dd><dt id="tlist-high"><div><code><i class="k">func</i> High(): <i class="t">Int32</i></code></div></dt><dd></dd></dl></section>
+<section class="type"><h3 id="tdictionary"><code>TDictionary&lt;K, V&gt;</code></h3><dl class="api"><dt id="tdictionary-create"><div><code><i class="k">constructor</i> Create()</code></div></dt><dd></dd><dt id="tdictionary-clear"><div><code><i class="k">func</i> Clear()</code></div></dt><dd></dd><dt id="tdictionary-add"><div><code><i class="k">func</i> Add(key: K; value: V)</code></div></dt><dd></dd><dt id="tdictionary-remove"><div><code><i class="k">func</i> Remove(key: K): <i class="t">Bool</i></code></div></dt><dd></dd><dt id="tdictionary-containskey"><div><code><i class="k">func</i> ContainsKey(key: K): <i class="t">Bool</i></code></div></dt><dd></dd><dt id="tdictionary-trygetvalue"><div><code><i class="k">func</i> TryGetValue(key: K; <i class="k">ref</i> outVal: V): <i class="t">Bool</i></code></div></dt><dd></dd><dt id="tdictionary-getkeys"><div><code><i class="k">func</i> GetKeys(): <i class="k">array</i> <i class="k">of</i> K</code></div></dt><dd></dd><dt id="tdictionary-getvalues"><div><code><i class="k">func</i> GetValues(): <i class="k">array</i> <i class="k">of</i> V</code></div></dt><dd></dd><dt id="tdictionary-len"><div><code><i class="k">func</i> Len(): <i class="t">Int</i></code></div></dt><dd></dd><dt id="tdictionary-high"><div><code><i class="k">func</i> High(): <i class="t">Int</i></code></div></dt><dd></dd><dt id="tdictionary-keys"><div><code><i class="k">property</i> Keys: <i class="k">array</i> <i class="k">of</i> K</code> <span class="only">read only</span></div></dt><dd></dd><dt id="tdictionary-values"><div><code><i class="k">property</i> Values: <i class="k">array</i> <i class="k">of</i> V</code> <span class="only">read only</span></div></dt><dd></dd></dl></section>
+<section class="type"><h3 id="tset"><code>TSet&lt;T&gt;</code></h3><dl class="api"><dt id="tset-create"><div><code><i class="k">constructor</i> Create()</code></div></dt><dd></dd><dt id="tset-add"><div><code><i class="k">func</i> Add(item: T)</code></div></dt><dd></dd><dt id="tset-remove"><div><code><i class="k">func</i> Remove(item: T): <i class="t">Bool</i></code></div></dt><dd></dd><dt id="tset-contains"><div><code><i class="k">func</i> Contains(item: T): <i class="t">Bool</i></code></div></dt><dd></dd><dt id="tset-clear"><div><code><i class="k">func</i> Clear()</code></div></dt><dd></dd><dt id="tset-len"><div><code><i class="k">func</i> Len(): <i class="t">Int32</i></code></div></dt><dd></dd><dt id="tset-high"><div><code><i class="k">func</i> High(): <i class="t">Int32</i></code></div></dt><dd></dd><dt id="tset-isempty"><div><code><i class="k">func</i> IsEmpty(): <i class="t">Bool</i></code></div></dt><dd></dd><dt id="tset-toarray"><div><code><i class="k">func</i> ToArray(): <i class="k">array</i> <i class="k">of</i> T</code></div></dt><dd></dd><dt id="tset-tostr"><div><code><i class="k">func</i> ToStr(): string</code></div></dt><dd></dd><dt id="tset-union"><div><code><i class="k">func</i> Union(other: <i class="t">TSet</i>): <i class="t">TSet</i></code></div></dt><dd><p>Union: elements in either set</p></dd><dt id="tset-intersect"><div><code><i class="k">func</i> Intersect(other: <i class="t">TSet</i>): <i class="t">TSet</i></code></div></dt><dd><p>Intersection: elements in both sets</p></dd><dt id="tset-difference"><div><code><i class="k">func</i> Difference(other: <i class="t">TSet</i>): <i class="t">TSet</i></code></div></dt><dd><p>Difference: elements in self but not in other</p></dd><dt id="tset-symmetricdifference"><div><code><i class="k">func</i> SymmetricDifference(other: <i class="t">TSet</i>): <i class="t">TSet</i></code></div></dt><dd><p>Symmetric Difference: elements in either but not both</p></dd><dt id="tset-issubsetof"><div><code><i class="k">func</i> IsSubsetOf(other: <i class="t">TSet</i>): <i class="t">Bool</i></code></div></dt><dd></dd><dt id="tset-issupersetof"><div><code><i class="k">func</i> IsSupersetOf(other: <i class="t">TSet</i>): <i class="t">Bool</i></code></div></dt><dd></dd><dt id="tset-equals"><div><code><i class="k">func</i> Equals(other: <i class="t">TSet</i>): <i class="t">Bool</i></code></div></dt><dd></dd><dt id="tset-items"><div><code><i class="k">property</i> Items: <i class="k">array</i> <i class="k">of</i> T</code> <span class="only">read only</span></div></dt><dd></dd></dl></section>
+
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="api-arrays.html"><span>Previous</span>Arrays, enums and sets</a><a class="next" href="api-containers.html"><span>Next</span>Maps and heaps</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l3"><a href="#tlist"><code>TList&lt;T&gt;</code></a></li><li class="l3"><a href="#tdictionary"><code>TDictionary&lt;K, V&gt;</code></a></li><li class="l3"><a href="#tset"><code>TSet&lt;T&gt;</code></a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>
