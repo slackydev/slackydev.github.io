@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads · Express</title>
+<meta name="description" content="ThreadSpawn runs a function in a thread of its own, and ThreadJoin waits until it is done:">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="language">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html" aria-current="page">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Threads</h1>
+<p><code>ThreadSpawn</code> runs a function in a thread of its own, and <code>ThreadJoin</code> waits until it is done:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> results: <i class="k">array</i>[<i class="n">2</i>] <i class="k">of</i> <i class="t">Int</i>
+
+<i class="k">func</i> Work(index, limit: <i class="t">Int</i>)
+  <i class="k">var</i> sum := <i class="n">0</i>
+  <i class="k">for</i> (<i class="k">var</i> i := <i class="n">1</i>; i &lt;= limit; i += <i class="n">1</i>) <i class="k">do</i> sum += i
+  <i class="k">ref</i> results
+  results[index] := sum
+
+<i class="k">var</i> a := ThreadSpawn(Work, <i class="n">0</i>, <i class="n">1000</i>)
+<i class="k">var</i> b := ThreadSpawn(Work, <i class="n">1</i>, <i class="n">2000</i>)
+ThreadJoin(a)
+ThreadJoin(b)
+<i class="k">print</i> results[<i class="n">0</i>], results[<i class="n">1</i>]</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>500500 2001000</code></pre></figure></div>
+<p>A lambda works as well: <code>ThreadSpawn(lambda() ..)</code>. It keeps what it uses alive.</p>
+<h2 id="when-two-threads-use-the-same-thing">When two threads use the same thing<a class="here" href="#when-two-threads-use-the-same-thing" aria-label="Link to this part">#</a></h2>
+<p><code>x += 1</code> in two threads loses some of the additions. Atomic functions do not:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> hits: <i class="t">Int32</i>
+
+<i class="k">func</i> Count()
+  <i class="k">ref</i> hits
+  <i class="k">for</i> (<i class="k">var</i> i := <i class="n">0</i>; i &lt; <i class="n">1000</i>; i += <i class="n">1</i>) <i class="k">do</i> AtomicAdd(hits, <i class="n">1</i>)
+
+<i class="k">var</i> a := ThreadSpawn(Count)
+<i class="k">var</i> b := ThreadSpawn(Count)
+ThreadJoin(a)
+ThreadJoin(b)
+<i class="k">print</i> hits</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>2000</code></pre></figure></div>
+<p>They work for numbers, <code>Bool</code>, enums and pointers. All of them are in the <a href="api-builtin.html#threads-and-atomics">reference</a>. Use <code>AtomicLoad(x)</code> for a variable that another thread changes while you wait for it, because compiled code may keep a plain <code>x</code> in a register.</p>
+<p><strong>Strings, arrays and objects need a lock</strong>, so that one thread at a time gets at them:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> lock: <i class="t">TCriticalSection</i>
+lock := lock.Create()
+<i class="k">var</i> log: <i class="k">array</i> <i class="k">of</i> <i class="t">String</i>
+
+<i class="k">func</i> Add(name: <i class="t">String</i>)
+  <i class="k">ref</i> log
+  lock.Lock()
+  <i class="k">try</i>
+    log += name
+  <i class="k">finally</i>
+    lock.Unlock()
+
+<i class="k">var</i> a := ThreadSpawn(Add, <i class="s">'one'</i>)
+<i class="k">var</i> b := ThreadSpawn(Add, <i class="s">'two'</i>)
+ThreadJoin(a)
+ThreadJoin(b)
+<i class="k">print</i> log.Len()
+lock.Destroy()</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>2</code></pre></figure></div>
+<h2 id="wait-for-another-thread">Wait for another thread<a class="here" href="#wait-for-another-thread" aria-label="Link to this part">#</a></h2>
+<p>A <code>TSignal</code> lets a thread sleep until another one wakes it. It uses no processor time meanwhile.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'system/threading.xpr'</i> <i class="k">as</i> *
+
+<i class="k">var</i> found := <i class="k">new</i> <i class="t">TSignal</i>()
+<i class="k">var</i> answer := <i class="n">0</i>
+<i class="k">var</i> t := ThreadSpawn(<i class="k">lambda</i>()
+  Sleep(<i class="n">20</i>)
+  answer := <i class="n">42</i>
+  found.Signal())
+
+<i class="k">if</i> found.Wait(<i class="n">5000</i>) <i class="k">then</i> <i class="k">print</i> answer      <i class="c">// False after five seconds</i>
+ThreadJoin(t)</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>42</code></pre></figure></div>
+<p>One <code>Signal</code> lets one <code>Wait</code> through. With <code>new TSignal(True)</code>, all go through until <code>Reset()</code>.</p>
+<h2 id="a-thread-as-a-class">A thread as a class<a class="here" href="#a-thread-as-a-class" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'system/threading.xpr'</i> <i class="k">as</i> *
+
+<i class="k">type</i> <i class="t">TSummer</i> = <i class="k">class</i>(<i class="t">TThread</i>)
+  <i class="k">var</i> Total: <i class="t">Int</i>
+<i class="a">  @override</i>
+  <i class="k">func</i> Execute()
+    <i class="k">for</i> (<i class="k">var</i> i := <i class="n">1</i>; i &lt;= <i class="n">100</i>; i += <i class="n">1</i>) <i class="k">do</i> <i class="k">self</i>.Total += i
+
+<i class="k">var</i> t := <i class="k">new</i> <i class="t">TSummer</i>(<i class="k">True</i>)      <i class="c">// True: it does not start by itself</i>
+t.Start()
+t.Join()
+<i class="k">print</i> t.Total</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>5050</code></pre></figure></div>
+<p>In a program with windows, a <a href="forms-work.html">job</a> is usually the better choice. It reports how far it is, can be cancelled, and gives its result to the window. More is in the reference for <a href="api-threading.html">threading</a>.</p>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="units.html"><span>Previous</span>Imports and units</a><a class="next" href="ffi.html"><span>Next</span>Libraries</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#when-two-threads-use-the-same-thing">When two threads use the same thing</a></li><li class="l2"><a href="#wait-for-another-thread">Wait for another thread</a></li><li class="l2"><a href="#a-thread-as-a-class">A thread as a class</a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

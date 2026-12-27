@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The units of FPC · Express</title>
+<meta name="description" content="These units of Free Pascal and Lazarus are written again in Express. uses finds them, in Express and in Pascal :">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="api">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html" aria-current="page">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>The units of FPC</h1>
+<p>These units of Free Pascal and Lazarus are written again in Express. <code>uses</code> finds them, in Express and in <a href="pascal.html">Pascal</a>:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">uses</i> SysUtils, Classes, Math
+
+<i class="k">print</i> Trim(<i class="s">'  a  '</i>), Pos(<i class="s">'l'</i>, <i class="s">'hello'</i>), Copy(<i class="s">'hello'</i>, <i class="n">2</i>, <i class="n">3</i>)
+<i class="k">print</i> StringReplace(<i class="s">'a-b-c'</i>, <i class="s">'-'</i>, <i class="s">'+'</i>, [rfReplaceAll]), <i class="s">'a-b-c'</i>.Split(<i class="s">'-'</i>)
+<i class="k">print</i> Format(<i class="s">'%d is %.1f %%'</i>, [<i class="n">3</i>, <i class="n">37.5</i>])
+
+<i class="k">var</i> lines := <i class="k">new</i> <i class="t">TStringList</i>()
+lines.CommaText := <i class="s">'pear,apple'</i>
+lines.Sort()
+<i class="k">print</i> lines.Count, lines[<i class="n">0</i>]</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>a 3 llo
+a+b+c ['a', 'b', 'c']
+3 is 37.5 %
+2 apple</code></pre></figure></div>
+<p>Names, parameters and results are those of FPC, so its <a href="https://www.freepascal.org/docs-html/rtl/index.html">reference</a> says what each one does. <strong><code>Pos</code> and <code>Copy</code> count from 1</strong>, as in Pascal, while <code>s[0]</code> and the methods of a string count from 0.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SysUtils</code></td>
+<td>strings, numbers, dates, files, folders, exceptions, and comparing strings with <code>&lt;</code></td>
+</tr>
+<tr>
+<td><code>Classes</code></td>
+<td><code>TStringList</code>, <code>TList</code>, streams, components, <code>TThread</code></td>
+</tr>
+<tr>
+<td><code>Contnrs</code></td>
+<td>object lists, stacks, queues, hash tables</td>
+</tr>
+<tr>
+<td><code>fgl</code></td>
+<td>generic lists and maps, <code>TFPGList&lt;T&gt;</code> and <code>TFPGMap&lt;K, V&gt;</code></td>
+</tr>
+<tr>
+<td><code>Math</code></td>
+<td>more functions, and statistics</td>
+</tr>
+<tr>
+<td><code>StrUtils</code></td>
+<td>more for strings</td>
+</tr>
+<tr>
+<td><code>DateUtils</code></td>
+<td>calculating with dates</td>
+</tr>
+<tr>
+<td><code>Types</code></td>
+<td>points, sizes and rectangles</td>
+</tr>
+<tr>
+<td><code>Variants</code>, <code>TypInfo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>IniFiles</code></td>
+<td>settings in a text file</td>
+</tr>
+<tr>
+<td><code>FileUtil</code>, <code>LazFileUtils</code></td>
+<td>those of Lazarus</td>
+</tr>
+<tr>
+<td><code>SyncObjs</code></td>
+<td>locks and events as objects</td>
+</tr>
+<tr>
+<td><code>DynLibs</code>, <code>ctypes</code></td>
+<td>libraries</td>
+</tr>
+<tr>
+<td><code>Sockets</code>, <code>Serial</code></td>
+<td>networks and serial ports</td>
+</tr>
+<tr>
+<td><code>BaseUnix</code>, <code>Unix</code>, <code>SysCall</code></td>
+<td>on Linux</td>
+</tr>
+<tr>
+<td><code>Windows</code></td>
+<td>the part that programs without windows use</td>
+</tr>
+<tr>
+<td><code>cthreads</code></td>
+<td>empty. Express always has threads</td>
+</tr>
+</tbody>
+</table></div>
+<p>What a unit has is in the first part of its file, in <a href="https://github.com/slackydev/Express/tree/main/system/rtl"><code>system/rtl</code></a>.</p>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="api-threading.html"><span>Previous</span>Thread classes</a><a class="next" href="api-forms.html"><span>Next</span>Files of the toolkit</a></nav>
+</main>
+<aside aria-label="On this page"></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

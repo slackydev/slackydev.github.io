@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays, records and enums · Express</title>
+<meta name="description" content="Arrays count from 0. SetLen changes the length, and new items are zero. All methods are in array methods .">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="language">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html" aria-current="page">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Arrays, records and enums</h1>
+<h2 id="arrays">Arrays<a class="here" href="#arrays" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> a := [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>]            <i class="c">// array of Int</i>
+<i class="k">var</i> names: <i class="k">array</i> <i class="k">of</i> <i class="t">String</i>    <i class="c">// empty</i>
+
+names += <i class="s">'Ada'</i>                <i class="c">// adds an item</i>
+names += [<i class="s">'Grace'</i>, <i class="s">'Niklaus'</i>] <i class="c">// or several</i>
+a.Sort()
+
+<i class="k">print</i> a, a.Len(), a.High(), a.Sum()
+<i class="k">print</i> names[<i class="n">0</i>], names[<i class="n">1</i>..<i class="n">3</i>]   <i class="c">// the end is not included</i>
+<i class="k">print</i> <i class="s">'Ada'</i> <i class="k">in</i> names, names.IndexOf(<i class="s">'Grace'</i>)</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>[1, 2, 3] 3 2 6
+Ada ['Grace', 'Niklaus']
+True 1</code></pre></figure></div>
+<p>Arrays count from 0. <code>SetLen</code> changes the length, and new items are zero. All methods are in <a href="api-arrays.html">array methods</a>.</p>
+<p><strong>Arrays are shared.</strong> After <code>b := a</code>, both names mean the same array:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> a := [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]
+<i class="k">var</i> b := a
+<i class="k">var</i> c := a.Copy()
+b[<i class="n">0</i>] := <i class="n">99</i>
+<i class="k">print</i> a, b, c</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>[99, 2, 3] [99, 2, 3] [1, 2, 3]</code></pre></figure></div>
+<p>A change of its length gives a variable an array of its own, if it shares one. If a function should not touch the caller's array, give it <code>a.Copy()</code>.</p>
+<h3 id="checking-the-index">Checking the index<a class="here" href="#checking-the-index" aria-label="Link to this part">#</a></h3>
+<p><strong>A wrong index is not checked unless you ask for it.</strong> It then reads or writes other memory. Put this at the top while you write a script:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="d">{$rangechecks on}</i>
+<i class="k">var</i> a := [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]
+<i class="k">try</i>
+  <i class="k">print</i> a[<i class="n">5</i>]
+<i class="k">except</i> <i class="k">on</i> E: <i class="t">ERangeError</i> <i class="k">do</i>
+  <i class="k">print</i> E.Message</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>Out of range: Index=5 for Array[0..2]</code></pre></figure></div>
+<h3 id="more-dimensions">More dimensions<a class="here" href="#more-dimensions" aria-label="Link to this part">#</a></h3>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> grid: <i class="k">array</i> <i class="k">of</i> <i class="k">array</i> <i class="k">of</i> <i class="t">Int</i>
+grid.SetLen(<i class="n">2</i>, <i class="n">3</i>)
+grid[<i class="n">1</i>, <i class="n">2</i>] := <i class="n">5</i>
+<i class="k">print</i> grid, grid[<i class="n">1</i>][<i class="n">2</i>]</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>[[0, 0, 0], [0, 0, 5]] 5</code></pre></figure></div>
+<h3 id="lists-from-an-expression">Lists from an expression<a class="here" href="#lists-from-an-expression" aria-label="Link to this part">#</a></h3>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">print</i> [<i class="k">for</i> <i class="k">var</i> i := <i class="n">1</i> <i class="k">to</i> <i class="n">5</i> <i class="k">do</i> i * i]
+<i class="k">print</i> [<i class="k">for</i> <i class="k">var</i> x <i class="k">in</i> [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>] <i class="k">do</i> where (x % <i class="n">2</i> = <i class="n">0</i>) x * <i class="n">10</i>]</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>[1, 4, 9, 16, 25]
+[20, 40]</code></pre></figure></div>
+<h3 id="fixed-size">Fixed size<a class="here" href="#fixed-size" aria-label="Link to this part">#</a></h3>
+<p><code>array[3] of Double</code> has its items in itself. It is copied when assigned, and needs no memory of its own, so it is the quicker one inside of records. The bounds can be anything, also an enum.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">TVector</i> = <i class="k">array</i>[<i class="n">3</i>] <i class="k">of</i> <i class="t">Double</i>
+<i class="k">var</i> v: <i class="t">TVector</i> := [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]
+<i class="k">var</i> w := v
+w[<i class="n">0</i>] := <i class="n">9</i>
+<i class="k">print</i> v[<i class="n">0</i>], w[<i class="n">0</i>]
+
+<i class="k">var</i> year: <i class="k">array</i>[<i class="n">2024</i>..<i class="n">2026</i>] <i class="k">of</i> <i class="t">Int</i>
+year[<i class="n">2025</i>] := <i class="n">7</i>
+<i class="k">print</i> year[<i class="n">2025</i>]</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>1 9
+7</code></pre></figure></div>
+<h2 id="records">Records<a class="here" href="#records" aria-label="Link to this part">#</a></h2>
+<p>A record is a value: assigning one copies it.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i>
+  <i class="t">TPoint</i> = <i class="k">record</i>
+    x, y: <i class="t">Double</i>
+
+<i class="k">func</i> <i class="t">TPoint</i>.Length(): <i class="t">Double</i>
+  <i class="k">return</i> Sqrt(<i class="k">self</i>.x ** <i class="n">2</i> + <i class="k">self</i>.y ** <i class="n">2</i>)
+
+<i class="k">var</i> p: <i class="t">TPoint</i> := [<i class="n">3</i>, <i class="n">4</i>]
+<i class="k">var</i> q := p
+q.x := <i class="n">0</i>
+<i class="k">print</i> p, q, p.Length()</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>(3, 4) (0, 4) 5</code></pre></figure></div>
+<p>On one line it is <code>record x, y: Int</code>. <code>packed record</code> leaves no room between fields, which some libraries want.</p>
+<p>A field can be <code>private</code>, for the methods of the type only:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">TAccount</i> = <i class="k">record</i>
+  Owner: <i class="t">String</i>
+  <i class="k">private</i> Balance: <i class="t">Int</i></code></pre></figure>
+<h3 id="taking-a-record-apart">Taking a record apart<a class="here" href="#taking-a-record-apart" aria-label="Link to this part">#</a></h3>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> GetSize(): (width, height: <i class="t">Int</i>)
+  <i class="k">return</i> [<i class="n">640</i>, <i class="n">480</i>]
+
+<i class="k">var</i> (w, h) := GetSize()
+<i class="k">print</i> w, h</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>640 480</code></pre></figure></div>
+<h3 id="with"><code>with</code><a class="here" href="#with" aria-label="Link to this part">#</a></h3>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">TPoint</i> = <i class="k">record</i> x, y: <i class="t">Int</i>
+<i class="k">var</i> p: <i class="t">TPoint</i>
+<i class="k">with</i> p <i class="k">do</i>
+  x := <i class="n">1</i>
+  y := <i class="n">2</i>
+<i class="k">print</i> p</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>(1, 2)</code></pre></figure></div>
+<h2 id="enums">Enums<a class="here" href="#enums" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">EColor</i> = <i class="k">enum</i>(Red, Green = <i class="n">5</i>, Blue)
+
+<i class="k">var</i> c := <i class="t">EColor</i>.Green
+<i class="k">print</i> c, Ord(c), c.Next(), <i class="t">EColor</i>(<i class="n">6</i>)
+
+<i class="k">for</i> <i class="k">var</i> each <i class="k">in</i> <i class="t">EColor</i> <i class="k">do</i> <i class="k">print</i> each</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>Green 5 Blue Blue
+Red
+Green
+Blue</code></pre></figure></div>
+<p>Members are written with the name of the enum. With <code>{$scopedenums off}</code> in front of the declaration they are plain names, as in older Pascal.</p>
+<h2 id="sets">Sets<a class="here" href="#sets" aria-label="Link to this part">#</a></h2>
+<p>A set holds members of an enum, or characters and small numbers.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">EStyle</i> = <i class="k">enum</i>(Bold, Italic, Underline)
+
+<i class="k">var</i> s: <i class="k">set</i> <i class="k">of</i> <i class="t">EStyle</i> := [<i class="t">EStyle</i>.Bold]
+s += <i class="t">EStyle</i>.Italic
+<i class="k">print</i> s, <i class="t">EStyle</i>.Bold <i class="k">in</i> s, s.Len()
+s -= <i class="t">EStyle</i>.Bold
+<i class="k">print</i> s
+
+<i class="k">var</i> key := <i class="s">'k_1'</i>
+<i class="k">if</i> key[<i class="n">0</i>] <i class="k">in</i> [<i class="s">'a'</i>..<i class="s">'z'</i>, <i class="s">'_'</i>] <i class="k">then</i> <i class="k">print</i> <i class="s">'a small letter'</i></code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>[Bold, Italic] True 2
+[Italic]
+a small letter</code></pre></figure></div>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>a + b</code>, <code>a - b</code>, <code>a * b</code></td>
+<td>in either, in <code>a</code> alone, in both</td>
+</tr>
+<tr>
+<td><code>a = b</code>, <code>a &lt;= b</code></td>
+<td>the same, all of <code>a</code> is in <code>b</code></td>
+</tr>
+<tr>
+<td><code>s.Include(x)</code>, <code>s.Exclude(x)</code></td>
+<td>the same as <code>+=</code> and <code>-=</code></td>
+</tr>
+<tr>
+<td><code>s.Len()</code>, <code>s.ToArray()</code>, <code>for x in s</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pointers">Pointers<a class="here" href="#pointers" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> x: <i class="t">Int32</i> := <i class="n">42</i>
+<i class="k">var</i> p: ^<i class="t">Int32</i> := addr(x)
+p^ := <i class="n">100</i>
+<i class="k">print</i> x
+
+<i class="k">var</i> a: <i class="k">array</i>[<i class="n">3</i>] <i class="k">of</i> <i class="t">Int32</i> := [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]
+p := addr(a[<i class="n">0</i>])
+<i class="k">print</i> p[<i class="n">2</i>]      <i class="c">// counts in items</i>
+Inc(p)          <i class="c">// the next item</i>
+<i class="k">print</i> p^</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>100
+3
+2</code></pre></figure></div>
+<p><code>p + n</code> and <code>p += n</code> count in bytes, unlike <code>Inc(p, n)</code> and <code>p[n]</code>.</p>
+<p><code>GetMem</code>, <code>AllocMem</code>, <code>FreeMem</code>, <code>Memmove</code> and <code>FillByte</code> work on memory directly. What you get from them you also have to free. A pointer does not keep alive what it points to.</p>
+<h2 id="your-own-names-for-types">Your own names for types<a class="here" href="#your-own-names-for-types" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">TNames</i>   = <i class="k">array</i> <i class="k">of</i> <i class="t">String</i>
+<i class="k">type</i> <i class="t">TCompare</i> = <i class="k">func</i>(<i class="t">Int</i>, <i class="t">Int</i>): <i class="t">Int</i>     <i class="c">// a function</i>
+<i class="k">type</i> <i class="t">TAction</i>  = <i class="k">lambda</i>()                <i class="c">// a function that may use variables around it</i>
+<i class="k">type</i> <i class="t">TSame</i>    = typeof(x)               <i class="c">// the type of an expression</i></code></pre></figure>
+<p>A <code>type</code> alone on its line opens a block with several.</p>
+<h2 id="methods-for-any-type">Methods for any type<a class="here" href="#methods-for-any-type" aria-label="Link to this part">#</a></h2>
+<p>A method can be added to every type, also to those that Express has itself:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> <i class="t">Int</i>.IsEven(): <i class="t">Bool</i> =&gt; <i class="k">self</i> % <i class="n">2</i> = <i class="n">0</i>
+<i class="k">func</i> <i class="t">String</i>.Shout(): <i class="t">String</i> =&gt; Uppercase(<i class="k">self</i>) + <i class="s">'!'</i>
+
+<i class="k">print</i> <i class="n">4</i>.IsEven(), <i class="s">'hey'</i>.Shout()</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>True HEY!</code></pre></figure></div>
+<p><a href="classes.html#properties">Properties</a> and <a href="functions.html#operators">operators</a> work the same way.</p>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="language.html"><span>Previous</span>The basics</a><a class="next" href="functions.html"><span>Next</span>Functions</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#arrays">Arrays</a></li><li class="l2"><a href="#records">Records</a></li><li class="l2"><a href="#enums">Enums</a></li><li class="l2"><a href="#sets">Sets</a></li><li class="l2"><a href="#pointers">Pointers</a></li><li class="l2"><a href="#your-own-names-for-types">Your own names for types</a></li><li class="l2"><a href="#methods-for-any-type">Methods for any type</a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

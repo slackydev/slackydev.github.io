@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods of arrays, enums and sets · Express</title>
+<meta name="description" content="They need no import. T is the type of the items.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="api">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html" aria-current="page">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Methods of arrays, enums and sets</h1>
+<p>They need no import. <code>T</code> is the type of the items.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> a := [<i class="n">5</i>, <i class="n">3</i>, <i class="n">9</i>, <i class="n">1</i>]
+<i class="k">print</i> a.Sorted(), a.Reversed(), a.Slice(<i class="n">1</i>, <i class="n">3</i>), a.Slice(<i class="n">0</i>, <i class="n">4</i>, <i class="n">2</i>)
+<i class="k">print</i> a.Sum(), a.Min(), a.Max(), a.Mean(), a.Median()
+<i class="k">print</i> a.IndexOf(<i class="n">9</i>), a.Contains(<i class="n">7</i>), a.First(), a.Last()
+
+a.Insert(<i class="n">1</i>, <i class="n">100</i>)        <i class="c">// before item 1</i>
+a.Remove(<i class="n">9</i>)             <i class="c">// the first 9</i>
+a.Delete(<i class="n">0</i>)             <i class="c">// item 0</i>
+<i class="k">print</i> a
+<i class="k">print</i> a.Pop()
+<i class="k">print</i> a</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>[1, 3, 5, 9] [1, 9, 3, 5] [3, 9] [5, 9]
+18 1 9 4.5 4
+2 False 5 1
+[100, 3, 1]
+1
+[100, 3]</code></pre></figure></div>
+<h2 id="size">Size<a class="here" href="#size" aria-label="Link to this part">#</a></h2>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>Len()</code>, <code>Length()</code></td>
+<td>how many there are</td>
+</tr>
+<tr>
+<td><code>High()</code>, <code>Low()</code></td>
+<td>the last index, which is -1 if it is empty, and the first</td>
+</tr>
+<tr>
+<td><code>SetLen(n)</code></td>
+<td>makes it longer or shorter. New items are empty</td>
+</tr>
+<tr>
+<td><code>IsEmpty()</code>, <code>Clear()</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="change">Change<a class="here" href="#change" aria-label="Link to this part">#</a></h2>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>Append(x)</code></td>
+<td>the same as <code>a += x</code></td>
+</tr>
+<tr>
+<td><code>Pop(): T</code></td>
+<td>takes the last one out</td>
+</tr>
+<tr>
+<td><code>Insert(index, x)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Delete(index)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>DeleteRange(first, last)</code></td>
+<td>both included</td>
+</tr>
+<tr>
+<td><code>Remove(x)</code></td>
+<td>the first that is equal</td>
+</tr>
+<tr>
+<td><code>Reverse()</code>, <code>Sort()</code></td>
+<td>the array itself. <code>Reversed()</code> and <code>Sorted()</code> give a new one</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="take-parts">Take parts<a class="here" href="#take-parts" aria-label="Link to this part">#</a></h2>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>Copy()</code></td>
+<td>an array of its own</td>
+</tr>
+<tr>
+<td><code>Slice(start, stop)</code></td>
+<td>without <code>stop</code>. <code>a[start..stop]</code> is the same</td>
+</tr>
+<tr>
+<td><code>Slice(start, stop, step)</code></td>
+<td>negative numbers count from the end</td>
+</tr>
+<tr>
+<td><code>CopyRange(first, last)</code></td>
+<td>with both</td>
+</tr>
+<tr>
+<td><code>Concat(b)</code></td>
+<td>both arrays in a new one</td>
+</tr>
+<tr>
+<td><code>First()</code>, <code>Last()</code>, <code>Random()</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="find">Find<a class="here" href="#find" aria-label="Link to this part">#</a></h2>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>Contains(x): Bool</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>IndexOf(x)</code></td>
+<td>-1 if there is none</td>
+</tr>
+<tr>
+<td><code>IndicesOf(x)</code></td>
+<td>all places</td>
+</tr>
+<tr>
+<td><code>Equals(b): Bool</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sort">Sort<a class="here" href="#sort" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> a := [<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>]
+a.Sort()
+<i class="k">print</i> a
+
+a.Sort(<i class="k">lambda</i>(<i class="k">ref</i> a, b: <i class="t">Int</i>): <i class="t">Int</i>       <i class="c">// less than 0: a comes first</i>
+  <i class="k">return</i> b - a)
+<i class="k">print</i> a
+
+<i class="k">print</i> [<i class="s">'x'</i>, <i class="s">'y'</i>, <i class="s">'z'</i>].Sorted([<i class="n">3</i>, <i class="n">1</i>, <i class="n">2</i>]) <i class="c">// by these numbers</i></code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>[1, 2, 3]
+[3, 2, 1]
+['y', 'z', 'x']</code></pre></figure></div>
+<p>Strings can be compared only <a href="language.html#strings">with <code>uses SysUtils</code></a>, so sorting them needs it as well:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">uses</i> SysUtils
+<i class="k">print</i> [<i class="s">'pear'</i>, <i class="s">'apple'</i>].Sorted()</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>['apple', 'pear']</code></pre></figure></div>
+<h2 id="numbers">Numbers<a class="here" href="#numbers" aria-label="Link to this part">#</a></h2>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>Sum()</code>, <code>Mean()</code>, <code>Median()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Min()</code>, <code>Max()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Mode()</code></td>
+<td>the most frequent one</td>
+</tr>
+<tr>
+<td><code>Variance()</code>, <code>StdDev()</code></td>
+<td>of all items: divided by how many there are</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="as-sets-of-values">As sets of values<a class="here" href="#as-sets-of-values" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">print</i> [<i class="n">1</i>, <i class="n">2</i>, <i class="n">2</i>, <i class="n">3</i>].Unique(), [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>].Difference([<i class="n">2</i>])
+<i class="k">print</i> [<i class="n">1</i>, <i class="n">2</i>].SymDifference([<i class="n">2</i>, <i class="n">3</i>]), [<i class="n">1</i>, <i class="n">2</i>].Intersection([<i class="n">2</i>, <i class="n">3</i>])</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>[1, 2, 3] [1, 3]
+[1, 3] [2]</code></pre></figure></div>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>Unique()</code></td>
+<td>each value once, in order</td>
+</tr>
+<tr>
+<td><code>Difference(b)</code></td>
+<td>in this one, and not in <code>b</code></td>
+</tr>
+<tr>
+<td><code>SymDifference(b)</code></td>
+<td>in only one of the two</td>
+</tr>
+<tr>
+<td><code>Intersection(b)</code></td>
+<td>in both</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="enums-and-sets">Enums and sets<a class="here" href="#enums-and-sets" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">EDay</i> = <i class="k">enum</i>(Mon, Tue, Wed)
+<i class="k">var</i> days: <i class="k">set</i> <i class="k">of</i> <i class="t">EDay</i> := [<i class="t">EDay</i>.Mon]
+days.Include(<i class="t">EDay</i>.Wed)
+days.Exclude(<i class="t">EDay</i>.Mon)
+<i class="k">print</i> days, days.Contains(<i class="t">EDay</i>.Wed), days.ToArray()
+<i class="k">print</i> <i class="t">EDay</i>.Mon.Next(), <i class="t">EDay</i>.Wed.Prev(), <i class="t">EDay</i>.Tue.ToStr()</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>[Wed] True [Wed]
+Tue Tue Tue</code></pre></figure></div>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>e.Next()</code>, <code>e.Prev()</code></td>
+<td>the one after it, and before it</td>
+</tr>
+<tr>
+<td><code>e.ToStr()</code></td>
+<td>its name</td>
+</tr>
+<tr>
+<td><code>s.Include(e)</code>, <code>s.Exclude(e)</code>, <code>s.Contains(e)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>s.ToArray()</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="api-builtin.html"><span>Previous</span>Built-in functions</a><a class="next" href="api-collections.html"><span>Next</span>Lists and dictionaries</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#size">Size</a></li><li class="l2"><a href="#change">Change</a></li><li class="l2"><a href="#take-parts">Take parts</a></li><li class="l2"><a href="#find">Find</a></li><li class="l2"><a href="#sort">Sort</a></li><li class="l2"><a href="#numbers">Numbers</a></li><li class="l2"><a href="#as-sets-of-values">As sets of values</a></li><li class="l2"><a href="#enums-and-sets">Enums and sets</a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

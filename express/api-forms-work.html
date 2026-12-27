@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs and programs · Express</title>
+<meta name="description" content="A job from a function: Job(lambda(job: TJob) ..)">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="api">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html" aria-current="page">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Jobs and programs</h1>
+<dl class="api"><dt id="job"><div><code><i class="k">func</i> Job(work: <i class="t">TWorkProc</i>): <i class="t">TJob</i></code></div></dt><dd><p>A job from a function: Job(lambda(job: TJob) ..)</p></dd></dl>
+<section class="type"><h3 id="tjob"><code>TJob</code></h3><dl class="api"><dt id="tjob-error"><div><code><i class="k">var</i> Error: <i class="t">Exception</i></code></div></dt><dd><p>what Execute raised, or nil</p></dd><dt id="tjob-execute"><div><code><i class="k">func</i> Execute()</code></div></dt><dd><p>The work. It should look at Cancelled now and then</p></dd><dt id="tjob-ondone"><div><code><i class="k">func</i> OnDone(f: <i class="t">TUIJob</i>): <i class="t">TJob</i></code></div></dt><dd></dd><dt id="tjob-onerror"><div><code><i class="k">func</i> OnError(f: <i class="t">TUIJob</i>): <i class="t">TJob</i></code></div></dt><dd><p>Without it the exception goes to OnUnhandled</p></dd><dt id="tjob-onprogress"><div><code><i class="k">func</i> OnProgress(f: <i class="t">TNumberProc</i>): <i class="t">TJob</i></code></div></dt><dd><p>Gets 0.0 to 1.0</p></dd><dt id="tjob-forcontrol"><div><code><i class="k">func</i> ForControl(w: <i class="t">TWidget</i>): <i class="t">TJob</i></code></div></dt><dd><p>It is cancelled when the control is gone, or its window closed</p></dd><dt id="tjob-start"><div><code><i class="k">func</i> Start(): <i class="t">TJob</i></code></div></dt><dd><p>Starts it, if it does not run already</p></dd><dt id="tjob-cancel"><div><code><i class="k">func</i> Cancel()</code></div></dt><dd><p>Has it end early. Neither OnDone nor OnError run then</p></dd><dt id="tjob-restart"><div><code><i class="k">func</i> Restart()</code></div></dt><dd><p>Cancels it and starts it again as soon as it has ended: for a picture that follows a slider. Set the fields in OnUIThread code after Cancelled only if Execute works on copies of them</p></dd><dt id="tjob-cancelled"><div><code><i class="k">property</i> Cancelled: <i class="t">Bool</i></code> <span class="only">read only</span></div></dt><dd><p>For Execute, and for others: any thread</p></dd><dt id="tjob-isrunning"><div><code><i class="k">property</i> IsRunning: <i class="t">Bool</i></code> <span class="only">read only</span></div></dt><dd></dd><dt id="tjob-progress"><div><code><i class="k">func</i> Progress(part: <i class="t">Double</i>)</code></div></dt><dd><p>From Execute, as often as it likes: the window hears of the last one</p></dd><dt id="tjob-ownthread"><div><code><i class="k">var</i> OwnThread: <i class="t">UInt64</i></code></div></dt><dd><p>as the system numbers it</p></dd><dt id="tjob-thread"><div><code><i class="k">property</i> Thread: <i class="t">Int64</i></code></div></dt><dd></dd></dl></section>
+
+<h2 id="other-programs">Other programs<a class="here" href="#other-programs" aria-label="Link to this part">#</a></h2>
+<dl class="api"><dt id="program_"><div><code><i class="k">func</i> Program_(path: <i class="t">String</i>; args: <i class="k">array</i> <i class="k">of</i> <i class="t">String</i>): <i class="t">TProgram</i></code></div></dt><dd></dd></dl>
+<section class="type"><h3 id="tprogram"><code>TProgram</code><span class="from">has all of <a href="api-forms-work.html#tjob">TJob</a></span></h3><dl class="api"><dt id="tprogram-path"><div><code><i class="k">var</i> Path: <i class="t">String</i></code></div></dt><dd></dd><dt id="tprogram-args"><div><code><i class="k">var</i> Args: <i class="k">array</i> <i class="k">of</i> <i class="t">String</i></code></div></dt><dd></dd><dt id="tprogram-folder"><div><code><i class="k">var</i> Folder: <i class="t">String</i></code></div></dt><dd><p>where it runs. '' is where this one runs</p></dd><dt id="tprogram-exitcode"><div><code><i class="k">var</i> ExitCode: <i class="t">Int</i></code></div></dt><dd></dd><dt id="tprogram-online"><div><code><i class="k">func</i> OnLine(f: <i class="t">TTextProc</i>): <i class="t">TProgram</i></code></div></dt><dd><p>Gets a line without its end. It runs in the thread of the job: Log().Post may be called from there, and PostUI for anything else</p></dd><dt id="tprogram-id"><div><code><i class="k">property</i> Id: <i class="t">Int32</i></code></div></dt><dd></dd></dl></section>
+<dl class="api"><dt id="thisprogram"><div><code><i class="k">func</i> ThisProgram(): <i class="t">String</i></code></div></dt><dd><p>The file of the program that runs now: for a script, the host of Express</p></dd></dl>
+
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="api-forms-charts.html"><span>Previous</span>Charts and rich text</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l3"><a href="#tjob"><code>TJob</code></a></li><li class="l2"><a href="#other-programs">Other programs</a></li><li class="l3"><a href="#tprogram"><code>TProgram</code></a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions · Express</title>
+<meta name="description" content="The result can also be assigned to Result , which can be read and changed until the function ends. That suits functions that build something up:">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="language">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html" aria-current="page">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Functions</h1>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> Add(a, b: <i class="t">Int</i>): <i class="t">Int</i>
+  <i class="k">return</i> a + b
+
+<i class="k">func</i> Twice(x: <i class="t">Int</i>): <i class="t">Int</i> =&gt; x * <i class="n">2</i>      <i class="c">// the short form, for one expression</i>
+
+<i class="k">func</i> Hello()                          <i class="c">// without a result</i>
+  <i class="k">print</i> <i class="s">'Hello'</i>
+
+<i class="k">print</i> Add(<i class="n">2</i>, <i class="n">3</i>), Twice(<i class="n">4</i>)
+Hello()</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>5 8
+Hello</code></pre></figure></div>
+<p>The result can also be assigned to <code>Result</code>, which can be read and changed until the function ends. That suits functions that build something up:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> Evens(limit: <i class="t">Int</i>): <i class="k">array</i> <i class="k">of</i> <i class="t">Int</i>
+  <i class="k">for</i> (<i class="k">var</i> i := <i class="n">0</i>; i &lt; limit; i += <i class="n">2</i>) <i class="k">do</i>
+    <i class="k">Result</i> += i
+
+<i class="k">print</i> Evens(<i class="n">10</i>)</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>[0, 2, 4, 6, 8]</code></pre></figure></div>
+<h2 id="parameters">Parameters<a class="here" href="#parameters" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> Greet(name: <i class="t">String</i>; greeting: <i class="t">String</i> = <i class="s">'Hello'</i>; times: <i class="t">Int</i> = <i class="n">1</i>)
+  <i class="k">for</i> <i class="k">var</i> i <i class="k">in</i> [<i class="n">1</i>..<i class="n">2</i>] <i class="k">do</i>
+    <i class="k">if</i> i &lt;= times <i class="k">then</i> <i class="k">print</i> greeting + <i class="s">', '</i> + name
+
+Greet(<i class="s">'Ada'</i>)
+Greet(<i class="s">'Grace'</i>, <i class="s">'Hi'</i>)
+Greet(<i class="s">'Niklaus'</i>, times := <i class="n">2</i>)     <i class="c">// by name, the others keep their default</i></code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>Hello, Ada
+Hi, Grace
+Hello, Niklaus
+Hello, Niklaus</code></pre></figure></div>
+<p><code>;</code> stands between groups of parameters, and <code>,</code> between names of the same type.</p>
+<p><strong><code>ref</code></strong> passes the variable itself, so that the function can change it:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> Swap(<i class="k">ref</i> a, b: <i class="t">Int</i>)
+  <i class="k">var</i> t := a
+  a := b
+  b := t
+
+<i class="k">var</i> x := <i class="n">1</i>
+<i class="k">var</i> y := <i class="n">2</i>
+Swap(x, y)
+<i class="k">print</i> x, y</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>2 1</code></pre></figure></div>
+<p>Records and fixed-size arrays are copied otherwise. For a large one, <code>ref</code> is also the quicker way.</p>
+<h2 id="several-with-one-name">Several with one name<a class="here" href="#several-with-one-name" aria-label="Link to this part">#</a></h2>
+<p>Functions can share a name if their parameters differ. The best match is called.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> Describe(x: <i class="t">Int</i>): <i class="t">String</i> =&gt; <i class="s">'a number'</i>
+<i class="k">func</i> Describe(x: <i class="t">String</i>): <i class="t">String</i> =&gt; <i class="s">'a text'</i>
+<i class="k">print</i> Describe(<i class="n">1</i>), Describe(<i class="s">'one'</i>)</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>a number a text</code></pre></figure></div>
+<h2 id="global-variables">Global variables<a class="here" href="#global-variables" aria-label="Link to this part">#</a></h2>
+<p>A function can read and change the variables of the script. Say so with <code>ref</code> if it changes one:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> total := <i class="n">0</i>
+
+<i class="k">func</i> Count(n: <i class="t">Int</i>)
+  <i class="k">ref</i> total
+  total += n
+
+Count(<i class="n">2</i>)
+Count(<i class="n">3</i>)
+<i class="k">print</i> total</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>5</code></pre></figure></div>
+<p>It works without <code>ref</code> too, and the compiler gives a hint. The hint is there because a misspelt or shared name is easily changed by accident.</p>
+<h2 id="lambdas">Lambdas<a class="here" href="#lambdas" aria-label="Link to this part">#</a></h2>
+<p>A lambda is a function without a name, to be given to another one or stored.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">TChange</i> = <i class="k">lambda</i>(<i class="t">Int</i>): <i class="t">Int</i>
+
+<i class="k">func</i> Apply(list: <i class="k">array</i> <i class="k">of</i> <i class="t">Int</i>; f: <i class="t">TChange</i>): <i class="k">array</i> <i class="k">of</i> <i class="t">Int</i>
+  <i class="k">for</i> <i class="k">var</i> x <i class="k">in</i> list <i class="k">do</i> <i class="k">Result</i> += f(x)
+
+<i class="k">print</i> Apply([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>], <i class="k">lambda</i>(x: <i class="t">Int</i>): <i class="t">Int</i> =&gt; x * x)
+
+<i class="k">print</i> Apply([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>], <i class="k">lambda</i>(x: <i class="t">Int</i>): <i class="t">Int</i>
+  <i class="k">var</i> y := x * <i class="n">10</i>
+  <i class="k">return</i> y + <i class="n">1</i>)</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>[1, 4, 9]
+[11, 21, 31]</code></pre></figure></div>
+<p>It may use the variables around it. It shares them, and keeps them for as long as it lives, so it can be returned, stored or given to a thread:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">TCounter</i> = <i class="k">lambda</i>(): <i class="t">Int</i>
+
+<i class="k">func</i> Counter(): <i class="t">TCounter</i>
+  <i class="k">var</i> n := <i class="n">0</i>
+  <i class="k">return</i> <i class="k">lambda</i>(): <i class="t">Int</i>
+    n += <i class="n">1</i>
+    <i class="k">return</i> n
+
+<i class="k">var</i> first := Counter()
+<i class="k">var</i> other := Counter()
+<i class="k">print</i> first(), first(), other()</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>1 2 1</code></pre></figure></div>
+<p>Each call of <code>Counter</code> has its own <code>n</code>, and each round of a loop has its own variables. There are two exceptions, which must not be used after the function is over: a <code>ref</code> parameter, and <code>self</code> in a method of a record.</p>
+<p>An ordinary function can be given where a lambda is wanted. For a method of an object, write <code>addr(self.Save)</code>.</p>
+<h2 id="functions-in-functions">Functions in functions<a class="here" href="#functions-in-functions" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> Outer(): <i class="t">Int</i>
+  <i class="k">var</i> sum := <i class="n">0</i>
+  <i class="k">func</i> AddTo(n: <i class="t">Int</i>)
+    sum += n
+  AddTo(<i class="n">1</i>)
+  AddTo(<i class="n">2</i>)
+  <i class="k">return</i> sum
+
+<i class="k">print</i> Outer()</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>3</code></pre></figure></div>
+<h2 id="generics">Generics<a class="here" href="#generics" aria-label="Link to this part">#</a></h2>
+<p><code>&lt;T&gt;</code> stands for a type that is filled in when the function is used:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> Largest&lt;T: numeric&gt;(list: <i class="k">array</i> <i class="k">of</i> T): T
+  <i class="k">Result</i> := list[<i class="n">0</i>]
+  <i class="k">for</i> <i class="k">var</i> x <i class="k">in</i> list <i class="k">do</i>
+    <i class="k">if</i> x &gt; <i class="k">Result</i> <i class="k">then</i> <i class="k">Result</i> := x
+
+<i class="k">print</i> Largest([<i class="n">3</i>, <i class="n">9</i>, <i class="n">2</i>]), Largest([<i class="n">1.5</i>, <i class="n">0.5</i>])
+<i class="k">print</i> Largest&lt;<i class="t">Double</i>&gt;([<i class="n">1.0</i>, <i class="n">2.5</i>])     <i class="c">// said outright</i></code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>9 1.5
+2.5</code></pre></figure></div>
+<p><code>: numeric</code>, <code>: array</code> and <code>: pointer</code> limit what <code>T</code> may be. A method can be generic for all arrays:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">func</i> <i class="k">array</i>.Second&lt;T&gt;(): T =&gt; <i class="k">self</i>[<i class="n">1</i>]
+<i class="k">print</i> [<i class="s">'a'</i>, <i class="s">'b'</i>, <i class="s">'c'</i>].Second()</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>b</code></pre></figure></div>
+<p>Generic types are made into real ones with <code>specialize</code>, and <code>new</code> can do it on the spot. See also <a href="api-collections.html">collections</a>.</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">TPair</i>&lt;A, B&gt; = <i class="k">class</i>
+  <i class="k">var</i> Left: A
+  <i class="k">var</i> Right: B
+  <i class="k">constructor</i> Create(l: A; r: B)
+    <i class="k">self</i>.Left  := l
+    <i class="k">self</i>.Right := r
+
+<i class="k">type</i> <i class="t">TEntry</i> = <i class="k">specialize</i> <i class="t">TPair</i>&lt;<i class="t">String</i>, <i class="t">Int</i>&gt;
+
+<i class="k">var</i> e: <i class="t">TEntry</i> := <i class="k">new</i> <i class="t">TEntry</i>(<i class="s">'age'</i>, <i class="n">36</i>)
+<i class="k">var</i> p := <i class="k">new</i> <i class="t">TPair</i>&lt;<i class="t">Int</i>, <i class="t">Int</i>&gt;(<i class="n">1</i>, <i class="n">2</i>)
+<i class="k">print</i> e.Left, e.Right, p.Right</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>age 36 2</code></pre></figure></div>
+<h2 id="operators">Operators<a class="here" href="#operators" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">TPoint</i> = <i class="k">record</i>
+  x, y: <i class="t">Int</i>
+
+operator + (a, b: <i class="t">TPoint</i>): <i class="t">TPoint</i>
+  <i class="k">return</i> [a.x + b.x, a.y + b.y]
+
+operator = (a, b: <i class="t">TPoint</i>): <i class="t">Bool</i> =&gt; (a.x = b.x) <i class="k">and</i> (a.y = b.y)
+
+<i class="k">var</i> p: <i class="t">TPoint</i> := [<i class="n">1</i>, <i class="n">2</i>]
+<i class="k">var</i> q: <i class="t">TPoint</i> := [<i class="n">10</i>, <i class="n">20</i>]
+<i class="k">print</i> p + q, p = q</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>(11, 22) False</code></pre></figure></div>
+<p><code>operator :=</code> says how another type is assigned to yours. Its first parameter is a <code>ref</code> to the target:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">type</i> <i class="t">TCelsius</i> = <i class="k">record</i> Degrees: <i class="t">Double</i>
+
+operator := (<i class="k">ref</i> c: <i class="t">TCelsius</i>; x: <i class="t">Double</i>)
+  c.Degrees := x
+
+<i class="k">var</i> t: <i class="t">TCelsius</i>
+t := <i class="n">21.5</i>
+<i class="k">print</i> t.Degrees</code></pre></figure>
+<div class="output"><span>It prints</span><figure class="code"><pre tabindex="0"><code>21.5</code></pre></figure></div>
+<p>With <code>@autocast</code> on the line above it, it is also used where such a value is given to a function.</p>
+<h2 id="annotations">Annotations<a class="here" href="#annotations" aria-label="Link to this part">#</a></h2>
+<p>A line that starts with <code>@</code> says something about the function below it.</p>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>@virtual</code>, <code>@override</code>, <code>@abstract</code>, <code>@static</code></td>
+<td>for <a href="classes.html">methods</a></td>
+</tr>
+<tr>
+<td><code>@inline</code></td>
+<td>may be put <a href="performance.html#what-helps">in place of its calls</a></td>
+</tr>
+<tr>
+<td><code>@jit('max')</code></td>
+<td>how it is <a href="performance.html">compiled</a>: <code>max</code>, <code>low</code>, <code>off</code></td>
+</tr>
+<tr>
+<td><code>@opt('jit:max; rangechecks:off')</code></td>
+<td>several settings at once</td>
+</tr>
+<tr>
+<td><code>@native('library::name')</code></td>
+<td>the function is in a <a href="ffi.html">library</a></td>
+</tr>
+<tr>
+<td><code>@waits</code></td>
+<td>with <code>@native</code>: it may sleep for long</td>
+</tr>
+<tr>
+<td><code>@autocast</code></td>
+<td>for <code>operator :=</code></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="types.html"><span>Previous</span>Arrays, records and sets</a><a class="next" href="classes.html"><span>Next</span>Classes</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#parameters">Parameters</a></li><li class="l2"><a href="#several-with-one-name">Several with one name</a></li><li class="l2"><a href="#global-variables">Global variables</a></li><li class="l2"><a href="#lambdas">Lambdas</a></li><li class="l2"><a href="#functions-in-functions">Functions in functions</a></li><li class="l2"><a href="#generics">Generics</a></li><li class="l2"><a href="#operators">Operators</a></li><li class="l2"><a href="#annotations">Annotations</a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

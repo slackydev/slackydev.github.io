@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls · Express</title>
+<meta name="description" content="For a search while somebody types, .Debounce(200) waits until they have paused for so many milliseconds:">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('express-theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
+</head>
+<body class="forms">
+<a class="skip" href="#main">Go to the text</a>
+<header class="top">
+  <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="name" href="index.html">Express</a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="source" href="https://github.com/slackydev/Express">GitHub</a>
+  <button class="theme" aria-label="Change between light and dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+</header>
+<div class="frame">
+<nav id="menu" aria-label="Pages"><div class="line start"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Build and run</a></li><li><a href="executables.html">Make an executable</a></li><li><a href="embedding.html">Embed Express</a></li><li><a href="questions.html">Common questions</a></li></ul></div><div class="line language"><h2>The language</h2><ul><li><a href="language.html">The basics</a></li><li><a href="types.html">Arrays, records and sets</a></li><li><a href="functions.html">Functions</a></li><li><a href="classes.html">Classes</a></li><li><a href="errors.html">Errors</a></li><li><a href="units.html">Imports and units</a></li><li><a href="threads.html">Threads</a></li><li><a href="ffi.html">Libraries</a></li><li><a href="performance.html">Speed</a></li><li><a href="pascal.html">Pascal and Lape</a></li></ul></div><div class="line forms"><h2>Forms</h2><ul><li><a href="forms.html">Your first window</a></li><li><a href="forms-layout.html">Layout and style</a></li><li><a href="forms-controls.html" aria-current="page">Controls</a></li><li><a href="forms-menus.html">Menus and dialogs</a></li><li><a href="forms-work.html">Work that takes long</a></li><li><a href="forms-lists.html">Lists, trees and tables</a></li><li><a href="forms-tabs.html">Tabs, docking and files</a></li><li><a href="forms-editor.html">The editor</a></li><li><a href="forms-drawing.html">Drawing and charts</a></li><li><a href="forms-custom.html">Your own controls</a></li></ul></div><div class="line api"><h2>Reference</h2><ul><li><a href="api-builtin.html">Built-in functions</a></li><li><a href="api-arrays.html">Arrays, enums and sets</a></li><li><a href="api-collections.html">Lists and dictionaries</a></li><li><a href="api-containers.html">Maps and heaps</a></li><li><a href="api-threading.html">Thread classes</a></li><li><a href="api-rtl.html">The units of FPC</a></li></ul></div><div class="line api"><h2>Reference: forms</h2><ul><li><a href="api-forms.html">Files of the toolkit</a></li><li><a href="api-forms-window.html">Windows</a></li><li><a href="api-forms-widget.html">Every control</a></li><li><a href="api-forms-controls.html">Basic controls</a></li><li><a href="api-forms-fields.html">Fields</a></li><li><a href="api-forms-menus.html">Menus and dialogs</a></li><li><a href="api-forms-lists.html">Lists, trees and tables</a></li><li><a href="api-forms-tabs.html">Tabs and docking</a></li><li><a href="api-forms-files.html">Files</a></li><li><a href="api-forms-editor.html">The editor</a></li><li><a href="api-forms-drawing.html">Canvas and images</a></li><li><a href="api-forms-charts.html">Charts and rich text</a></li><li><a href="api-forms-work.html">Jobs and programs</a></li></ul></div></nav>
+<main id="main">
+<article>
+<h1>Controls</h1>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">import</i> <i class="s">'system/ui.xpr'</i> <i class="k">as</i> *
+
+<i class="k">var</i> win := Window(<i class="s">'Controls'</i>, <i class="n">560</i>, <i class="n">530</i>)
+win.Content(Column([
+  Text(<i class="s">'Settings'</i>).Style(<i class="s">'title'</i>),
+  Group(<i class="s">'Appearance'</i>, [
+    Check(<i class="s">'Show line numbers'</i>, <i class="k">True</i>),
+    Toggle(<i class="s">'Dark theme'</i>, <i class="k">True</i>),
+    Radio([<i class="s">'Small'</i>, <i class="s">'Medium'</i>, <i class="s">'Large'</i>], <i class="n">1</i>)
+  ]),
+  Grid(<i class="n">2</i>, [
+    Text(<i class="s">'Volume'</i>),   Slider(<i class="n">0</i>, <i class="n">100</i>, <i class="n">65</i>),
+    Text(<i class="s">'Copies'</i>),   Number(<i class="n">1</i>, <i class="n">99</i>, <i class="n">3</i>),
+    Text(<i class="s">'Language'</i>), Select([<i class="s">'English'</i>, <i class="s">'Norsk'</i>, <i class="s">'Deutsch'</i>]),
+    Text(<i class="s">'Colour'</i>),   ColorField(<i class="n">$4C8DFF</i>)
+  ]),
+  Progress(<i class="n">0.4</i>),
+  Row([Spacer(), Button(<i class="s">'Cancel'</i>), Button(<i class="s">'Save'</i>).Style(<i class="s">'primary'</i>).Icon(<i class="s">'save'</i>)])
+]))
+win.Run()</code></pre></figure>
+<p class="shot"><img loading="lazy" alt="Most of the basic controls" src="img/controls.png" width="560" height="530" /></p>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>Text(s)</code></td>
+<td><code>.Text</code>. Names of the theme: <code>title</code>, <code>heading</code>, <code>muted</code>, <code>hint</code>, <code>error</code></td>
+</tr>
+<tr>
+<td><code>Button(caption)</code></td>
+<td><code>.OnClick(f)</code>, <code>.Icon('save')</code>, <code>.IconOnly()</code>. Names: <code>primary</code>, <code>danger</code>, <code>plain</code></td>
+</tr>
+<tr>
+<td><code>IconButton(icon, tip)</code></td>
+<td>a button that is an icon</td>
+</tr>
+<tr>
+<td><code>Check(text, yes)</code>, <code>Toggle(text, yes)</code></td>
+<td><code>.Checked</code>, <code>.OnChange(lambda(yes: Bool) ..)</code></td>
+</tr>
+<tr>
+<td><code>Radio(items, now)</code></td>
+<td><code>.OnChange(lambda(i: Int) ..)</code></td>
+</tr>
+<tr>
+<td><code>Slider(least, most, value)</code></td>
+<td><code>.Value</code>, <code>.Step(1)</code>, <code>.OnChange(lambda(x: Double) ..)</code></td>
+</tr>
+<tr>
+<td><code>Number(least, most, value)</code></td>
+<td>a number to type, with the arrow keys as well</td>
+</tr>
+<tr>
+<td><code>Select(items, now)</code></td>
+<td>one of a list. <code>.Selected</code>, <code>.Text</code></td>
+</tr>
+<tr>
+<td><code>Input(text)</code></td>
+<td>one line. <code>.Hint(s)</code>, <code>.OnChange(f)</code>, <code>.OnEnter(f)</code>, <code>.Debounce(200)</code>, <code>.Secret()</code></td>
+</tr>
+<tr>
+<td><code>Memo(text)</code></td>
+<td>several lines</td>
+</tr>
+<tr>
+<td><code>Progress(part)</code></td>
+<td><code>.Value := 0.4</code></td>
+</tr>
+<tr>
+<td><code>ColorField(color)</code></td>
+<td>a colour, and a way to choose another</td>
+</tr>
+<tr>
+<td><code>Icon(name)</code></td>
+<td><code>IconNames()</code> lists them. <code>AddIcon(name, path)</code> takes the path of an SVG icon</td>
+</tr>
+<tr>
+<td><code>Divider()</code></td>
+<td>a line</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-all-of-them-have">What all of them have<a class="here" href="#what-all-of-them-have" aria-label="Link to this part">#</a></h2>
+<div class="table"><table>
+
+<tbody>
+<tr>
+<td><code>.Style(names)</code>, <code>.Css(rules)</code>, <code>.Grow()</code></td>
+<td><a href="forms-layout.html">how it looks, and how large it is</a></td>
+</tr>
+<tr>
+<td><code>.OnClick(f)</code></td>
+<td>works on everything, not only on buttons</td>
+</tr>
+<tr>
+<td><code>.Tip(text)</code></td>
+<td>what is said when the mouse rests on it</td>
+</tr>
+<tr>
+<td><code>.ContextMenu([..])</code></td>
+<td>the menu of the right button</td>
+</tr>
+<tr>
+<td><code>.Named(id)</code></td>
+<td>a name for <code>win.Find(id)</code></td>
+</tr>
+<tr>
+<td><code>.Visible</code>, <code>.Enabled</code></td>
+<td>can be set at any time. <code>.Hidden()</code> and <code>.Disabled()</code> for the start</td>
+</tr>
+<tr>
+<td><code>.Focus()</code></td>
+<td>gives it the keyboard</td>
+</tr>
+<tr>
+<td><code>.FadeIn()</code></td>
+<td>it appears bit by bit</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="react-to-a-change">React to a change<a class="here" href="#react-to-a-change" aria-label="Link to this part">#</a></h2>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code><i class="k">var</i> volume := Text(<i class="s">'50'</i>)
+
+win.Content(Row([
+  Slider(<i class="n">0</i>, <i class="n">100</i>, <i class="n">50</i>).Step(<i class="n">1</i>).OnChange(<i class="k">lambda</i>(x: <i class="t">Double</i>)
+    volume.Text := Round(x).ToStr()),
+  volume
+]))</code></pre></figure>
+<p>For a search while somebody types, <code>.Debounce(200)</code> waits until they have paused for so many milliseconds:</p>
+<figure class="code" data-lang="Express"><pre tabindex="0"><code>Input().Hint(<i class="s">'Search'</i>).Debounce(<i class="n">200</i>).OnChange(<i class="k">lambda</i>(s: <i class="t">String</i>)
+  Search(s))</code></pre></figure>
+<h2 id="all-members">All members<a class="here" href="#all-members" aria-label="Link to this part">#</a></h2>
+<p>See the reference for <a href="api-forms-controls.html">basic controls</a>, <a href="api-forms-fields.html">fields</a>, and <a href="api-forms-widget.html">what every control has</a>.</p>
+</article>
+<nav class="ways" aria-label="Previous and next"><a class="prev" href="forms-layout.html"><span>Previous</span>Layout and style</a><a class="next" href="forms-menus.html"><span>Next</span>Menus and dialogs</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#what-all-of-them-have">What all of them have</a></li><li class="l2"><a href="#react-to-a-change">React to a change</a></li><li class="l2"><a href="#all-members">All members</a></li></ul></aside>
+</div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>
